@@ -132,3 +132,35 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
   drift();
 })();
+
+/* ---------- 広がりの図（[data-ripple]）：画面の中央に来た段に合わせて、中心の写真・輪・一覧を切り替える ---------- */
+(function () {
+  'use strict';
+  var box = document.querySelector('[data-ripple]');
+  if (!box) return;
+  var items = [].slice.call(box.querySelectorAll('.tp-ripple__list li'));
+  var photos = [].slice.call(box.querySelectorAll('.rp-photo'));
+  var label = box.querySelector('.rp-center-label');
+  var names = items.map(function (li) { return li.querySelector('h3').textContent; });
+  var cur = -1, ticking = false;
+  function set(i) {
+    if (i === cur) return; cur = i;
+    items.forEach(function (li, k) { li.classList.toggle('is-on', k === i); });
+    photos.forEach(function (im, k) { im.classList.toggle('is-on', k === i); });
+    for (var k = 2; k <= 5; k++) {
+      var on = k === i + 1;
+      var r = box.querySelector('.rp-ring--' + k), l = box.querySelector('.rp-label--' + k);
+      if (r) r.classList.toggle('is-on', on); if (l) l.classList.toggle('is-on', on);
+    }
+    if (label) label.textContent = names[i];
+  }
+  function update() {
+    ticking = false;
+    var mid = innerHeight * (innerWidth > 900 ? 0.5 : 0.62), best = 0, bestD = Infinity;
+    items.forEach(function (li, k) { var r = li.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bestD) { bestD = d; best = k; } });
+    set(best);
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  set(0); update();
+})();

@@ -1780,3 +1780,43 @@ ol.tp-ripple__list{list-style:none;display:grid;gap:clamp(18px,2vw,26px)}
 @media (max-width:900px){.footer ul li{padding:0}.footer ul li a{padding:11px 0}}
 .holo__tools button{min-height:40px}
 @media (max-width:560px){.holo__tools button{min-height:40px;font-size:12px}}
+
+/* =========================================================
+   v6：実績のアイコン／広がりの図の写真がスクロールで変わる／「詳しく見る」を長く
+   ========================================================= */
+/* 実績：数字の前にアイコン */
+.tp-proof__nums>div{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:16px;align-items:end}
+.tp-proof__ic{grid-row:1 / span 2;align-self:center;width:64px;height:64px;object-fit:contain}
+.tp-proof__nums dt,.tp-proof__nums dd{grid-column:2}
+@media (max-width:560px){.tp-proof__nums>div{grid-template-columns:44px minmax(0,1fr);column-gap:10px}.tp-proof__ic{width:44px;height:44px}}
+
+/* 広がりの図：図を止めたまま一覧を読み進めると、中心の写真と輪が切り替わる（スクロールテリング） */
+.tp-ripple{align-items:start}
+.tp-ripple__fig{position:sticky;top:max(96px,calc(50vh - 270px));z-index:1}
+.tp-ripple__list li{min-height:30vh;align-content:center;opacity:.38;transition:opacity .5s,transform .5s var(--ease-out)}
+.tp-ripple__list li.is-on{opacity:1}
+.tp-ripple__list li.is-on h3{color:var(--blue-600)}
+.rp-photo{opacity:0;transition:opacity .9s var(--ease-out)}
+.rp-photo.is-on{opacity:1}
+.rp-ring.is-on{stroke:var(--rc);stroke-width:3.2}
+.rp-label.is-on{fill:var(--rc)}
+.rp-center-label{transition:opacity .3s}
+@media (max-width:900px){
+  .tp-ripple__fig{top:72px;padding:8px 0 4px;background:linear-gradient(#fff 88%,rgba(255,255,255,0))}
+  .tp-ripple__fig svg{max-width:250px}
+  .tp-ripple__list li{min-height:34vh}
+}
+@media (prefers-reduced-motion:reduce){.tp-ripple__fig{position:static}.tp-ripple__list li{opacity:1;min-height:0}}
+.no-js .tp-ripple__list li{opacity:1}
+
+/* 「詳しく見る」：これまでの倍の長さ、文字と矢印を両端に */
+.tp-btn--more{min-width:min(100%,300px);justify-content:space-between;gap:24px;padding:0 26px 0 32px;min-height:58px;font-size:15.5px}
+.tp-btn__arr{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink-900);color:#fff;font-size:15px;transition:transform .5s var(--ease-out),background-color .3s}
+.tp-btn--light .tp-btn__arr{background:var(--blue-600)}
+@media (hover:hover){.tp-btn--more:hover .tp-btn__arr{transform:translateX(5px)}}
+.tp-ripple__list li[data-reveal].is-in:not(.is-on){opacity:.38}
+@media (prefers-reduced-motion:reduce){.tp-ripple__list li[data-reveal].is-in:not(.is-on){opacity:1}}
+/* 図を止めておくため、この区画だけ overflow を clip に（hidden だと sticky が効かない） */
+#results.section{overflow:clip}
+#results .tp-proof{overflow:hidden}
+@media (max-width:560px){.tp-proof__nums{grid-template-columns:1fr;gap:22px}.tp-proof__nums .n{font-size:44px}.tp-proof__nums dt{min-height:0}}

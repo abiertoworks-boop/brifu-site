@@ -246,7 +246,7 @@
       </h2>
       <p class="tp-sub" data-reveal>EQによって生まれる変化は、自分から始まり、次の人へ伝わっていきます。</p>
     </div>
-    <div class="tp-ripple">
+    <div class="tp-ripple" data-ripple>
       <div class="tp-ripple__fig" aria-hidden="true" data-reveal>
         <svg viewBox="0 0 540 540">
           <defs><clipPath id="rp-me"><circle cx="270" cy="270" r="64"/></clipPath></defs>
@@ -260,9 +260,13 @@
           <text class="rp-label rp-label--3" x="270" y="132">チーム</text>
           <text class="rp-label rp-label--4" x="270" y="84">組織</text>
           <text class="rp-label rp-label--5" x="270" y="38">社会</text>
-          <image href="images/woman-green.jpg" x="206" y="206" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#rp-me)"/>
+          <image class="rp-photo is-on" data-step="0" href="images/woman-green.jpg" x="206" y="206" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#rp-me)"/>
+          <image class="rp-photo" data-step="1" href="images/hands.jpg" x="206" y="206" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#rp-me)"/>
+          <image class="rp-photo" data-step="2" href="images/team-office.jpg" x="206" y="206" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#rp-me)"/>
+          <image class="rp-photo" data-step="3" href="images/two-men.jpg" x="206" y="206" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#rp-me)"/>
+          <image class="rp-photo" data-step="4" href="images/society.jpg" x="206" y="206" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#rp-me)"/>
           <circle class="rp-me" cx="270" cy="270" r="64"/>
-          <text class="rp-label rp-label--1" x="270" y="358">自分</text>
+          <text class="rp-label rp-label--1 rp-center-label" x="270" y="358">自分</text>
         </svg>
       </div>
       <ol class="tp-ripple__list">
@@ -280,10 +284,10 @@
         <p class="tp-proof__by">代表・波多野輝未が、EQ認識理論を体系化するまでに積み重ねてきたもの</p>
       </div>
       <dl class="tp-proof__nums">
-        <div><dt>延べ人材育成・コンサルティング</dt><dd><span class="n" data-count="2000">2,000</span><span class="u">人以上</span></dd></div>
-        <div><dt>向き合ってきた人の心</dt><dd><span class="n" data-count="10000">10,000</span><span class="u">人以上</span></dd></div>
-        <div><dt>2年で0から拡大した組織</dt><dd><span class="n" data-count="1000">1,000</span><span class="u">名</span></dd></div>
-        <div><dt>年間売上を構築した組織</dt><dd><span class="n" data-count="1">1</span><span class="u">億円以上</span></dd></div>
+        <div><img class="tp-proof__ic" src="images/icon-proof-people.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><dt>延べ人材育成・コンサルティング</dt><dd><span class="n" data-count="2000">2,000</span><span class="u">人以上</span></dd></div>
+        <div><img class="tp-proof__ic" src="images/icon-proof-hearts.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><dt>向き合ってきた人の心</dt><dd><span class="n" data-count="10000">10,000</span><span class="u">人以上</span></dd></div>
+        <div><img class="tp-proof__ic" src="images/icon-proof-growth.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><dt>2年で0から拡大した組織</dt><dd><span class="n" data-count="1000">1,000</span><span class="u">名</span></dd></div>
+        <div><img class="tp-proof__ic" src="images/icon-proof-sign.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><dt>年間売上を構築した組織</dt><dd><span class="n" data-count="1">1</span><span class="u">億円以上</span></dd></div>
       </dl>
       <p class="tp-proof__books">著書『誰でも何歳からでも高められるEQ ─心のバイブル─』『EQの組織づくり』（いずれもAmazonランキング総合1位）</p>
     </div>
@@ -330,7 +334,7 @@
       <p class="tp-voices__note">※ 受講された方のご感想（原文から一部を抜粋）です。感じ方や変化には個人差があります。</p>
     </div>
     <div class="tp-actions" data-reveal>
-      <a class="tp-btn tp-btn--line" href="eq.html#change">詳しく見る</a>
+      <a class="tp-btn tp-btn--line tp-btn--more" href="eq.html#change"><span>詳しく見る</span><span class="tp-btn__arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -381,7 +385,7 @@
         </ul>
     </div>
     <div class="tp-actions tp-actions--center" data-reveal>
-      <a class="tp-btn tp-btn--light" href="service.html">詳しく見る</a>
+      <a class="tp-btn tp-btn--light tp-btn--more" href="service.html"><span>詳しく見る</span><span class="tp-btn__arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -402,7 +406,7 @@
         </h2>
         <p class="lead" data-reveal>感情が認識をつくり、認識が選択を決め、選択が行動になり、行動が結果を生む。<br>その結果を振り返ることで、認識が更新される。<span class="pgap"></span>私たちは、この<strong class="accent">循環そのもの</strong>を変えていきます。</p>
         <p class="core__note" data-reveal>人は認識によって行動する。認識を整え、感情を力に変え、豊かな人生と社会を創る。— EQ認識理論</p>
-        <div class="tp-actions" data-reveal><a class="tp-btn tp-btn--light" href="eq.html#theory">詳しく見る</a></div>
+        <div class="tp-actions" data-reveal><a class="tp-btn tp-btn--light tp-btn--more" href="eq.html#theory"><span>詳しく見る</span><span class="tp-btn__arr" aria-hidden="true">→</span></a></div>
       </div>
       <div class="core__stage" aria-label="感情から認識の更新までの循環">
         <div class="core__center"></div>
