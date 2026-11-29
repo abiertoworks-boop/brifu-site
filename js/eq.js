@@ -65,6 +65,7 @@
     words.forEach(function (w, k) { w.classList.toggle('is-on', k === i); w.classList.toggle('is-past', k < i); });
     storyItems.forEach(function (li, k) { li.classList.toggle('is-on', k === i); });
     slides.forEach(function (f, k) { f.classList.toggle('is-on', k === i); f.classList.toggle('is-past', k < i); });
+    story.style.setProperty('--sp', ((i + 1) / Math.max(1, slides.length)).toFixed(3));
   }
 
   /* ---------- スクロールテリング②：EQ認識理論の循環 ---------- */

@@ -294,10 +294,10 @@ ol.eqx-four--flow{position:relative;list-style:none;grid-template-columns:repeat
 .eqx-slide__ja{font-family:'Shippori Mincho','Noto Serif JP',serif;font-size:clamp(22px,2.4vw,36px);font-weight:500;letter-spacing:.06em;line-height:1.4}
 .eqx-slide__ja b{font-size:1.45em;font-weight:600}
 /* 写真の明るさに合わせて文字の色 */
-.eqx-slide:nth-child(1) figcaption,.eqx-slide:nth-child(3) figcaption,.eqx-slide:nth-child(5) figcaption{color:var(--ink-900)}
-.eqx-slide:nth-child(1) .eqx-slide__en,.eqx-slide:nth-child(3) .eqx-slide__en,.eqx-slide:nth-child(5) .eqx-slide__en{color:var(--blue-600)}
-.eqx-slide:nth-child(2) figcaption,.eqx-slide:nth-child(4) figcaption{color:#fff}
-.eqx-slide:nth-child(2) .eqx-slide__en,.eqx-slide:nth-child(4) .eqx-slide__en{color:var(--cyan-300)}
+.eqx-slide:nth-of-type(1) figcaption,.eqx-slide:nth-of-type(3) figcaption,.eqx-slide:nth-of-type(5) figcaption{color:var(--ink-900)}
+.eqx-slide:nth-of-type(1) .eqx-slide__en,.eqx-slide:nth-of-type(3) .eqx-slide__en,.eqx-slide:nth-of-type(5) .eqx-slide__en{color:var(--blue-600)}
+.eqx-slide:nth-of-type(2) figcaption,.eqx-slide:nth-of-type(4) figcaption{color:#fff}
+.eqx-slide:nth-of-type(2) .eqx-slide__en,.eqx-slide:nth-of-type(4) .eqx-slide__en{color:var(--cyan-300)}
 .eqx-slide--right img{object-position:15% 50%}
 .eqx-slide--left img{object-position:85% 50%}
 @media (max-width:760px){
@@ -372,3 +372,47 @@ ol.eqx-four--flow{position:relative;list-style:none;grid-template-columns:repeat
 @media (max-width:760px){.eqx-slide__ja{white-space:normal}}
 @media (max-width:760px){.eqx-slide__ja{white-space:nowrap;font-size:20px}.eqx-slide__en{letter-spacing:.16em;font-size:12px}}
 @media (max-width:760px){.eqx-slide--left img{object-position:100% 50%}.eqx-slide--right img{object-position:0 50%}}
+
+/* =========================================================
+   v8：スライドの洗練（わずかな影で奥行き）／RIPPLEの流れる言葉／横成長・縦成長の説明
+   ========================================================= */
+/* スライド：重なりが分かるよう、入ってくる写真の右端にだけ柔らかい影。写真はわずかに遅れて動く */
+.eqx-slides{overflow:hidden;box-shadow:0 36px 70px -42px rgba(10,18,48,.55),0 10px 24px -16px rgba(10,18,48,.25)}
+.eqx-slide{box-shadow:26px 0 48px -18px rgba(4,8,22,.42);transition:transform 1.25s cubic-bezier(.76,0,.24,1),filter 1s}
+.eqx-slide img{transform:translateX(-12%) scale(1.12);transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
+.eqx-slide.is-on img,.eqx-slide.is-past img{transform:none}
+.eqx-slide.is-past{filter:brightness(.62) saturate(.85);transform:scale(.985)}
+.eqx-slide figcaption{opacity:0;transform:translateY(calc(-50% + 18px));transition:opacity .8s .55s,transform 1s .55s var(--ease-out)}
+.eqx-slide.is-on figcaption{opacity:1;transform:translateY(-50%)}
+.eqx-slide.is-past figcaption{opacity:0;transition-delay:0s}
+.eqx-slides__bar{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:20;background:rgba(255,255,255,.25)}
+.eqx-slides__bar i{position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--sp,.2));background:var(--blue-500);transition:transform .9s var(--ease-out)}
+@media (max-width:760px){
+  .eqx-slide figcaption{transform:translateY(18px)}
+  .eqx-slide.is-on figcaption{transform:none}
+}
+.eqx-static .eqx-slide{box-shadow:0 20px 40px -28px rgba(10,18,48,.5)}
+.eqx-static .eqx-slide img,.eqx-static .eqx-slide figcaption{transform:none;opacity:1}
+.eqx-static .eqx-slides__bar{display:none}
+
+/* RIPPLE：継ぎ目のない一定の速さで流れる。言葉は明朝、間は細く長い矢印 */
+.eqx-marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.eqx-marquee__track{display:flex;width:max-content;gap:0;animation:eqxMarquee 48s linear infinite;will-change:transform;font-size:inherit;color:inherit}
+.eqx-mq__group{display:flex;align-items:center;flex:none}
+.eqx-marquee__track span::after{content:none}
+.eqx-mq__item{display:grid;gap:2px;padding:0 clamp(18px,2vw,32px)}
+.eqx-mq__item small{font-family:var(--font-en);font-size:12px;font-weight:500;letter-spacing:.3em;color:var(--blue-600)}
+.eqx-mq__item b{font-family:'Shippori Mincho','Noto Serif JP',serif;font-size:clamp(38px,5.4vw,80px);font-weight:500;line-height:1.15;letter-spacing:.04em;color:var(--ink-900)}
+.eqx-mq__arr{flex:none;width:clamp(70px,8vw,120px);height:auto;fill:none;stroke:var(--blue-400);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.eqx-marquee:hover .eqx-marquee__track{animation-play-state:running;animation-duration:90s}
+@keyframes eqxMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+/* 横成長・縦成長：EQ Platform の説明 */
+.eqx-growth__sub{margin-top:6px;font-family:'Shippori Mincho','Noto Serif JP',serif;font-size:clamp(17px,1.5vw,20px);font-weight:600;color:var(--cyan-300)}
+.eqx-growth__cols em{font-style:normal;color:#fff;font-weight:700}
+.eqx-growth__checks{margin-top:14px;display:grid;gap:6px}
+.eqx-growth__checks li{position:relative;padding-left:18px;font-size:15px;color:rgba(255,255,255,.86)}
+.eqx-growth__checks li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1.5px;background:var(--cyan-400)}
+.eqx-formula{margin-top:clamp(48px,6vw,72px);text-align:center;font-size:clamp(18px,1.8vw,24px);font-weight:700;letter-spacing:.04em;color:#fff}
+.eqx-formula span{color:var(--cyan-300)}
+.eqx-formula small{display:block;margin-top:10px;font-size:15px;font-weight:500;color:rgba(255,255,255,.76)}
