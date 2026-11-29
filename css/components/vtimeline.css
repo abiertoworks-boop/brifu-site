@@ -1,0 +1,29 @@
+/* =========================================================
+   縦表現スキル（vtimeline）— EQ Platform「What is EQ — EQとは」の縦の表をそのまま部品にしたもの
+   中央の線を光が上から下へ流れ、光が届いた項目の点と見出しが輝く。左右交互、スマホは左に1列。
+   使い方は .claude/skills/vertical-timeline/SKILL.md
+   色：各項目の style="--c:#…"。背景は暗い色の上で使う。
+   ※ 光（box-shadow／text-shadow）は依頼主が認めた例外（DESIGN_RULES.md）
+   ========================================================= */
+.vt{--vt-hair:rgba(255,255,255,.12);--vt-accent:#8fd8ff;--vt-text:#fff;--vt-sub:#c3cbda;
+  position:relative;max-width:900px;margin:60px auto 0;text-align:left}
+.vt__line{position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:var(--vt-hair)}
+.vt__light{position:absolute;left:50%;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#fff,var(--vt-accent) 60%,transparent);box-shadow:0 0 18px 6px rgba(143,216,255,.5)}
+.vt__step{position:relative;width:50%;padding:4px 50px 34px}
+.vt__step--l{text-align:right}
+.vt__step--r{margin-left:50%}
+.vt__step::before{content:'';position:absolute;top:11px;width:9px;height:9px;border-radius:50%;background:var(--c);opacity:.85;transition:box-shadow 1s ease,transform 1s ease}
+.vt__step--l::before{right:-4.5px}
+.vt__step--r::before{left:-4.5px}
+.vt__en{font-family:var(--font-en,inherit);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--c)}
+.vt__step h3{font-family:'Shippori Mincho','Noto Serif JP',serif;font-weight:600;font-size:clamp(20px,2vw,26px);margin:6px 0;color:var(--vt-text);transition:text-shadow 1s ease}
+.vt__step p{font-size:14px;line-height:1.9;color:var(--vt-sub)}
+.vt__step.is-lit::before{box-shadow:0 0 18px 5px #fff,0 0 38px 12px var(--c);transform:scale(1.4);transition-duration:.25s}
+.vt__step.is-lit h3{text-shadow:0 0 12px var(--c),0 0 28px var(--c);transition-duration:.25s}
+@media (max-width:700px){
+  .vt__line,.vt__light{left:12px}
+  .vt__step,.vt__step--r{width:auto;margin-left:0;padding:4px 0 30px 40px;text-align:left}
+  .vt__step--l::before,.vt__step--r::before{left:8px;right:auto}
+}
+@media (prefers-reduced-motion:reduce){.vt__light{display:none}.vt__step::before,.vt__step h3{transition:none}}

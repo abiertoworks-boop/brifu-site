@@ -53,19 +53,18 @@
 
   /* ---------- スクロールテリング①：心が変わると、〇〇が変わる。 ---------- */
   var story = document.querySelector('[data-story]');
-  var words = story ? [].slice.call(story.querySelectorAll('.eqx-story__slot b')) : [];
-  var storyItems = story ? [].slice.call(story.querySelectorAll('.eqx-story__list li')) : [];
-  var slides = story ? [].slice.call(story.querySelectorAll('.eqx-slide')) : [];
+  // 5つの場面（.eqx-scene）。場面の中の進み具合（--sp：0〜1）も渡し、写真のゆっくりした動きに使う
+  var scenes = story ? [].slice.call(story.querySelectorAll('.eqx-scene')) : [];
+  var navs = story ? [].slice.call(story.querySelectorAll('.eqx-scenes__nav li')) : [];
   var storyIdx = -1;
   function updateStory() {
-    if (!story) return;
-    var i = Math.min(words.length - 1, Math.floor(progressOf(story) * words.length * 0.999));
+    if (!story || !scenes.length) return;
+    var f = progressOf(story) * scenes.length * 0.999, i = Math.floor(f);
+    story.style.setProperty('--sp', (f - i).toFixed(3));
     if (i === storyIdx) return;
     storyIdx = i;
-    words.forEach(function (w, k) { w.classList.toggle('is-on', k === i); w.classList.toggle('is-past', k < i); });
-    storyItems.forEach(function (li, k) { li.classList.toggle('is-on', k === i); });
-    slides.forEach(function (f, k) { f.classList.toggle('is-on', k === i); f.classList.toggle('is-past', k < i); });
-    story.style.setProperty('--sp', ((i + 1) / Math.max(1, slides.length)).toFixed(3));
+    scenes.forEach(function (sc, k) { sc.classList.toggle('is-on', k === i); sc.classList.toggle('is-past', k < i); });
+    navs.forEach(function (li, k) { li.classList.toggle('is-on', k === i); li.classList.toggle('is-past', k < i); });
   }
 
   /* ---------- スクロールテリング②：EQ認識理論の循環 ---------- */

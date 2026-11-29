@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components/vtimeline.css">
+<link rel="stylesheet" href="css/components/lightcycle.css">
 <link rel="stylesheet" href="css/eq.css">
 </head>
 <body>
@@ -68,7 +70,7 @@
 
 <!-- ===================== HERO：オーロラ背景 × テキストリビール ===================== -->
 <section class="eqx-hero" id="top" data-theme="night">
-  <div class="eqx-hero__photo" aria-hidden="true"><img src="images/eq-hero-water.jpg" alt="" width="1672" height="941" fetchpriority="high"></div>
+  <div class="eqx-hero__photo" aria-hidden="true"><video class="eqx-hero__video" src="video/eq-hero.mp4" poster="images/eq-hero-water.jpg" muted loop playsinline autoplay preload="auto"></video></div>
   <div class="eqx-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="container eqx-hero__inner">
     <div class="breadcrumb"><a href="index.html">TOP</a><span>/</span><span aria-current="page">BRIFU'S EQ</span></div>
@@ -110,61 +112,61 @@
     </div>
       </div>
     </div>
-    <ol class="eqx-four eqx-four--flow" aria-label="EQの4つの力：自己理解から意思決定・行動へ">
-      <li class="eqx-four__line" aria-hidden="true"><i></i></li>
-      <li data-reveal><img src="images/eq-self.png" alt="" width="120" height="120" loading="lazy"><p class="en"><span class="eqx-four__no">01</span>SELF</p><p class="t">自己理解</p><p class="d">感情・価値観・認識を知る</p></li>
-      <li data-reveal data-delay=".08"><img src="images/eq-express.png" alt="" width="120" height="120" loading="lazy"><p class="en"><span class="eqx-four__no">02</span>EXPRESS</p><p class="t">感情の言語化</p><p class="d">自分の状態を言葉にする</p></li>
-      <li data-reveal data-delay=".16"><img src="images/eq-others.png" alt="" width="120" height="120" loading="lazy"><p class="en"><span class="eqx-four__no">03</span>OTHERS</p><p class="t">他者理解・対話</p><p class="d">相手の認識に関心を向ける</p></li>
-      <li data-reveal data-delay=".24"><img src="images/eq-action.png" alt="" width="120" height="120" loading="lazy"><p class="en"><span class="eqx-four__no">04</span>ACTION</p><p class="t">意思決定・行動</p><p class="d">目的から選び、振り返る</p></li>
-    </ol>
+    <div class="eqx-vt">
+      <p class="eqx-vt__lead" data-reveal>生まれつきの才能ではなく、<b>順番をたどれば誰でも育てられる力</b>です。</p>
+      <div class="vt" data-vt="9">
+      <span class="vt__line" aria-hidden="true"></span>
+      <span class="vt__light" aria-hidden="true"></span>
+      <div class="vt__step vt__step--l" style="--c:#e0a24f"><span class="vt__en">Step 01</span><h3>自己理解</h3><p>まず、自分が何を感じているのかに気づく。</p></div>
+      <div class="vt__step vt__step--r" style="--c:#5b8fe6"><span class="vt__en">Step 02</span><h3>感情の言語化</h3><p>その感情に、名前をつけて扱えるようにする。</p></div>
+      <div class="vt__step vt__step--l" style="--c:#52b683"><span class="vt__en">Step 03</span><h3>他者理解</h3><p>自分が分かるから、相手の心にも目を向けられる。</p></div>
+      <div class="vt__step vt__step--r" style="--c:#9a84d8"><span class="vt__en">Step 04</span><h3>コミュニケーション</h3><p>認識の違いに気づき、互いに確認しながら対話する。</p></div>
+      <div class="vt__step vt__step--l" style="--c:#45a99b"><span class="vt__en">Step 05</span><h3>意思決定</h3><p>感情に流されず、目的から選べるようになる。</p></div>
+      <div class="vt__step vt__step--r" style="--c:#d496aa"><span class="vt__en">Step 06</span><h3>行動</h3><p>選んだことを実行し、結果からまた学ぶ。</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ===================== 02 WHY THE HEART：タイプライター × スクロールテリング ===================== -->
 <section class="eqx-sec eqx-heart" id="heart" data-theme="ice">
-  <div class="container">
-    <p class="eqx-kicker">02 — WHY THE HEART</p>
-    <h2 class="eqx-h2 tr">
-      <span class="tr-line"><span>社会を変える前に、</span></span>
-      <span class="tr-line"><span>変化が起きる場所がある。</span></span>
-    </h2>
-    <p class="eqx-type">それは、技術でも、制度でも、仕組みでもなく、<b class="eqx-type__word" data-type="人の心。">人の心。</b></p>
-    <figure class="eqx-chair" data-reveal><img src="images/eq-heart-chair.jpg" alt="灰色の壁の前に置かれた、誰も座っていない一脚の椅子" width="1600" height="1067" loading="lazy" decoding="async"><figcaption>その椅子に座るのは、あなた自身の心。</figcaption></figure>
+  <div class="eqx-chairscene">
+    <div class="eqx-chairscene__img" aria-hidden="true"><img src="images/eq-heart-chair.jpg" alt="" width="1600" height="1067" loading="lazy" decoding="async"></div>
+    <div class="container eqx-chairscene__text">
+      <p class="eqx-kicker">02 — WHY THE HEART</p>
+      <h2 class="eqx-h2 tr">
+        <span class="tr-line"><span>社会を変える前に、</span></span>
+        <span class="tr-line"><span>変化が起きる場所がある。</span></span>
+      </h2>
+      <p class="eqx-type">それは、技術でも、制度でも、<br>仕組みでもなく、<b class="eqx-type__word" data-type="人の心。">人の心。</b></p>
+    </div>
   </div>
+  <p class="eqx-turn" data-reveal><span>心が変わると、</span></p>
   <div class="eqx-story" data-story>
     <div class="eqx-story__sticky">
-      <div class="container eqx-story__inner">
-        <p class="eqx-story__lead">心が変わると、</p>
-        <div class="eqx-slides">
-          <div class="eqx-slides__bar" aria-hidden="true"><i></i></div>
-          <figure class="eqx-slide eqx-slide--left" style="--k:0">
-            <img src="images/change-thinking.jpg" alt="海辺に座り、遠くを見つめて考える女性" width="1600" height="637" loading="lazy" decoding="async">
-            <figcaption><span class="eqx-slide__en">01 — THINKING</span><span class="eqx-slide__ja"><b>考え方</b>が変わる。</span></figcaption>
-          </figure>
-          <figure class="eqx-slide eqx-slide--left" style="--k:1">
-            <img src="images/change-feeling.jpg" alt="胸に手を当て、目を閉じて自分の気持ちを感じる女性" width="1600" height="637" loading="lazy" decoding="async">
-            <figcaption><span class="eqx-slide__en">02 — FEELING</span><span class="eqx-slide__ja"><b>感じ方</b>が変わる。</span></figcaption>
-          </figure>
-          <figure class="eqx-slide eqx-slide--right" style="--k:2">
-            <img src="images/change-choice.jpg" alt="壁に額縁を掛け直す女性" width="1600" height="637" loading="lazy" decoding="async">
-            <figcaption><span class="eqx-slide__en">03 — CHOICE</span><span class="eqx-slide__ja"><b>選択</b>が変わる。</span></figcaption>
-          </figure>
-          <figure class="eqx-slide eqx-slide--left" style="--k:3">
-            <img src="images/change-action.jpg" alt="方位磁石を手に、山の頂から先を見つめる男性" width="1600" height="637" loading="lazy" decoding="async">
-            <figcaption><span class="eqx-slide__en">04 — ACTION</span><span class="eqx-slide__ja"><b>行動</b>が変わる。</span></figcaption>
-          </figure>
-          <figure class="eqx-slide eqx-slide--right" style="--k:4">
-            <img src="images/change-relation.jpg" alt="カフェのテーブルで向き合い、笑顔で話す男女" width="1600" height="637" loading="lazy" decoding="async">
-            <figcaption><span class="eqx-slide__en">05 — RELATIONSHIP</span><span class="eqx-slide__ja"><b>人との関係</b>が変わる。</span></figcaption>
-          </figure>
-        </div>
-        <p class="eqx-story__word" aria-hidden="true"><span class="eqx-story__slot"><b>考え方</b><b>感じ方</b><b>選択</b><b>行動</b><b>人との関係</b></span><span class="eqx-story__ga">が変わる。</span></p>
-        <ol class="eqx-story__list">
-          <li><span>01</span>考え方が変わる</li>
-          <li><span>02</span>感じ方が変わる</li>
-          <li><span>03</span>選択が変わる</li>
-          <li><span>04</span>行動が変わる</li>
-          <li><span>05</span>人との関係が変わる</li>
+      <div class="eqx-scenes">
+        <figure class="eqx-scene eqx-scene--l" style="--k:0;--o:78% 40%">
+          <img src="images/change-thinking.jpg" alt="海辺に座り、遠くを見つめて考える女性" width="1600" height="637" loading="lazy" decoding="async">
+          <figcaption><span class="eqx-scene__en">01 / 05 — THINKING</span><span class="eqx-scene__ja"><b><i style=--c:0>考</i><i style=--c:1>え</i><i style=--c:2>方</i></b><span>が変わる。</span></span></figcaption>
+        </figure>
+        <figure class="eqx-scene eqx-scene--l" style="--k:1;--o:82% 40%">
+          <img src="images/change-feeling.jpg" alt="胸に手を当て、目を閉じて自分の気持ちを感じる女性" width="1600" height="637" loading="lazy" decoding="async">
+          <figcaption><span class="eqx-scene__en">02 / 05 — FEELING</span><span class="eqx-scene__ja"><b><i style=--c:0>感</i><i style=--c:1>じ</i><i style=--c:2>方</i></b><span>が変わる。</span></span></figcaption>
+        </figure>
+        <figure class="eqx-scene eqx-scene--r" style="--k:2;--o:18% 50%">
+          <img src="images/change-choice.jpg" alt="壁に額縁を掛け直す女性" width="1600" height="637" loading="lazy" decoding="async">
+          <figcaption><span class="eqx-scene__en">03 / 05 — CHOICE</span><span class="eqx-scene__ja"><b><i style=--c:0>選</i><i style=--c:1>択</i></b><span>が変わる。</span></span></figcaption>
+        </figure>
+        <figure class="eqx-scene eqx-scene--l" style="--k:3;--o:84% 60%">
+          <img src="images/change-action.jpg" alt="方位磁石を手に、山の頂から先を見つめる男性" width="1600" height="637" loading="lazy" decoding="async">
+          <figcaption><span class="eqx-scene__en">04 / 05 — ACTION</span><span class="eqx-scene__ja"><b><i style=--c:0>行</i><i style=--c:1>動</i></b><span>が変わる。</span></span></figcaption>
+        </figure>
+        <figure class="eqx-scene eqx-scene--r" style="--k:4;--o:22% 50%">
+          <img src="images/change-relation.jpg" alt="カフェのテーブルで向き合い、笑顔で話す男女" width="1600" height="637" loading="lazy" decoding="async">
+          <figcaption><span class="eqx-scene__en">05 / 05 — RELATIONSHIP</span><span class="eqx-scene__ja"><b><i style=--c:0>人</i><i style=--c:1>と</i><i style=--c:2>の</i><i style=--c:3>関</i><i style=--c:4>係</i></b><span>が変わる。</span></span></figcaption>
+        </figure>
+        <ol class="eqx-scenes__nav" aria-label="心が変わると、変わる5つのこと">
+          <li>考え方</li><li>感じ方</li><li>選択</li><li>行動</li><li>人との関係</li>
         </ol>
       </div>
     </div>
@@ -186,33 +188,31 @@
     </h2>
     <p class="eqx-lead" data-reveal>感情が認識をつくり、認識が選択を決め、選択が行動になり、行動が結果を生む。その結果を振り返ることで、認識が更新される。私たちは、この循環そのものを変えていきます。</p>
   </div>
-  <div class="eqx-cycle" data-cycle>
-    <div class="eqx-cycle__sticky">
-      <div class="container eqx-cycle__inner">
-        <div class="eqx-cycle__fig" aria-hidden="true">
-          <svg viewBox="0 0 400 400">
-            <circle class="eqx-cycle__track" cx="200" cy="200" r="160"/>
-            <circle class="eqx-cycle__path" cx="200" cy="200" r="160" transform="rotate(-90 200 200)"/>
-            <circle class="eqx-cycle__runner" cx="200" cy="200" r="160" transform="rotate(-90 200 200)"/>
-            <circle class="eqx-cycle__halo" cx="200" cy="40" r="10"/>
-            <g class="eqx-cycle__nodes"></g>
-          </svg>
-          <div class="eqx-cycle__center">
-            <span class="eqx-cycle__num">01</span>
-            <span class="eqx-cycle__name">感情</span>
-          </div>
-        </div>
-        <ol class="eqx-cycle__steps">
-          <li data-step="感情" data-n="01"><b>感情</b><span>最初に動くのは、いつも感情</span></li>
-          <li data-step="認識" data-n="02"><b>認識</b><span>感情が「世界の見え方」をつくる</span></li>
-          <li data-step="選択" data-n="03"><b>選択</b><span>見えている世界の中から選ぶ</span></li>
-          <li data-step="行動" data-n="04"><b>行動</b><span>選択が、行動として表れる</span></li>
-          <li data-step="結果" data-n="05"><b>結果</b><span>行動が、現実をつくる</span></li>
-          <li data-step="振り返り" data-n="06"><b>振り返り</b><span>結果を、感情と認識から見直す</span></li>
-          <li data-step="認識の更新" data-n="07"><b>認識の更新</b><span>世界の見え方が、変わる</span></li>
-        </ol>
-      </div>
+  <div class="container">
+  <div class="lc eqx-lc" data-lc="14">
+    <div class="lc__ring" style="--lc-size:20%">
+      <span class="lc__track" aria-hidden="true"></span>
+      <span class="lc__comet" aria-hidden="true"></span>
+      <span class="lc__spin" aria-hidden="true"><i></i></span>
+      <div class="lc__center"><p class="lc__brand">EQ認識理論</p><p class="lc__msg">感情から認識の更新まで。<br>一周するたびに、世界の見え方が変わる。</p></div>
+      <div class="lc__node" style="--c:#ff9e7a" aria-hidden="true"><span class="lc__n">1</span><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="3.1"/><path d="M10.1 21.9a8.4 8.4 0 0 1 0-11.8M21.9 10.1a8.4 8.4 0 0 1 0 11.8"/><path d="M6.1 25.9a14.1 14.1 0 0 1 0-19.8M25.9 6.1a14.1 14.1 0 0 1 0 19.8" opacity=".45"/></svg><b>感情</b><p>最初に動くのは、いつも感情</p></div>
+      <div class="lc__node" style="--c:#5fe0ff" aria-hidden="true"><span class="lc__n">2</span><svg viewBox="0 0 32 32"><path d="M2.6 16S7.6 8.2 16 8.2 29.4 16 29.4 16 24.4 23.8 16 23.8 2.6 16 2.6 16Z"/><circle cx="16" cy="16" r="3.5"/></svg><b>認識</b><p>感情が「世界の見え方」をつくる</p></div>
+      <div class="lc__node" style="--c:#5b8fe6" aria-hidden="true"><span class="lc__n">3</span><svg viewBox="0 0 32 32"><path d="M16 29v-9.5"/><path d="M16 19.5c0-5.2-4.4-6-4.4-10.4V8.4M16 19.5c0-5.2 4.4-6 4.4-10.4V8.4"/><circle cx="11.6" cy="5.6" r="2.6"/><circle cx="20.4" cy="5.6" r="2.6"/></svg><b>選択</b><p>見えている世界の中から選ぶ</p></div>
+      <div class="lc__node" style="--c:#52b683" aria-hidden="true"><span class="lc__n">4</span><svg viewBox="0 0 32 32"><path d="M4 23.5l7.2-7.2 4.6 4.6L27.6 9.1"/><path d="M20.8 8.6h7v7"/><path d="M3.4 28.4h25.2" opacity=".4"/></svg><b>行動</b><p>選択が、行動として表れる</p></div>
+      <div class="lc__node" style="--c:#e0a24f" aria-hidden="true"><span class="lc__n">5</span><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.4" opacity=".4"/><circle cx="16" cy="16" r="7.4"/><circle cx="16" cy="16" r="2.4"/></svg><b>結果</b><p>行動が、現実をつくる</p></div>
+      <div class="lc__node" style="--c:#9a84d8" aria-hidden="true"><span class="lc__n">6</span><svg viewBox="0 0 32 32"><path d="M4.6 16a11.4 11.4 0 1 0 3.3-8"/><path d="M3.6 5.2v6.4h6.4"/><path d="M16 10.6V16l4.2 2.6" opacity=".55"/></svg><b>振り返り</b><p>結果を、感情と認識から見直す</p></div>
+      <div class="lc__node" style="--c:#e2c27a" aria-hidden="true"><span class="lc__n">7</span><svg viewBox="0 0 32 32"><path d="M16 5.4a10.6 10.6 0 1 1-7.5 3.1"/><path d="M16 11.2a4.8 4.8 0 1 0 4.8 4.8" opacity=".5"/><path d="M23.4 3.2l1.2 3.1 3.1 1.2-3.1 1.2-1.2 3.1-1.2-3.1-3.1-1.2 3.1-1.2z"/></svg><b>認識の更新</b><p>世界の見え方が、変わる</p></div>
     </div>
+    <ol class="lc__list">
+      <li style="--c:#ff9e7a"><span class="lc__n">1</span><b>感情</b><p>最初に動くのは、いつも感情</p></li>
+      <li style="--c:#5fe0ff"><span class="lc__n">2</span><b>認識</b><p>感情が「世界の見え方」をつくる</p></li>
+      <li style="--c:#5b8fe6"><span class="lc__n">3</span><b>選択</b><p>見えている世界の中から選ぶ</p></li>
+      <li style="--c:#52b683"><span class="lc__n">4</span><b>行動</b><p>選択が、行動として表れる</p></li>
+      <li style="--c:#e0a24f"><span class="lc__n">5</span><b>結果</b><p>行動が、現実をつくる</p></li>
+      <li style="--c:#9a84d8"><span class="lc__n">6</span><b>振り返り</b><p>結果を、感情と認識から見直す</p></li>
+      <li style="--c:#e2c27a"><span class="lc__n">7</span><b>認識の更新</b><p>世界の見え方が、変わる</p></li>
+    </ol>
+  </div>
   </div>
   <div class="container">
     <p class="eqx-loop" data-reveal>更新された認識が、次の感情・選択・行動を変えていきます。</p>
@@ -266,15 +266,23 @@
       <span class="tr-line"><span>スキルを身につける「横成長」と、</span></span>
       <span class="tr-line"><span>認識が成熟する「縦成長」。</span></span>
     </h2>
-    <div class="eqx-g3d" data-g3d>
-      <canvas class="eqx-g3d__canvas" role="img" aria-label="横軸に横成長（知識・スキル）、縦軸に縦成長（認識の成熟）をとった立体のグラフ。成長の線が、横へ進みながら上へ伸びていく。ドラッグで回転できます。"></canvas>
-      <div class="eqx-g3d__labels" aria-hidden="true">
-        <p class="eqx-g3d__l eqx-g3d__l--x" data-at="x">横成長<small>EQ Skills（知識・スキル）</small></p>
-        <p class="eqx-g3d__l eqx-g3d__l--y" data-at="y">縦成長<small>EIA（認識の成熟）</small></p>
-        <p class="eqx-g3d__l eqx-g3d__l--g" data-at="g">両方がそろうと、<br>成長は上へ伸びていく</p>
+  </div>
+  <div class="eqx-orb" data-orb>
+    <div class="eqx-orb__sticky">
+      <canvas class="eqx-orb__canvas" aria-hidden="true"></canvas>
+      <div class="eqx-orb__ui container">
+        <ol class="eqx-orb__stages" aria-label="学ぶほど大きくなる光の球：5つの段階">
+          <li class="eqx-orb__stage" data-i="0"><span class="eqx-orb__no">01</span><h3>学びのかけら</h3><p>知識、気づき、経験。<br>はじめは、ばらばらのかけら。</p></li>
+          <li class="eqx-orb__stage" data-i="1"><span class="eqx-orb__no">02</span><h3>横成長<small>できることを増やす</small></h3><p>知識・技術・対人スキル。<br>かけらが、自分のまわりに集まってくる。</p></li>
+          <li class="eqx-orb__stage" data-i="2"><span class="eqx-orb__no">03</span><h3>縦成長<small>人としての土台・あり方を育てる</small></h3><p>何を感じ、なぜそう捉え、何を大切にしているのか。<br>中心に、一本の軸が通る。</p></li>
+          <li class="eqx-orb__stage" data-i="3"><span class="eqx-orb__no">04</span><h3>統合<small>心の土台 × EQスキル × 人間力 × 実践</small></h3><p>4つが統合されて、<br>かけらは一つの光の球になる。</p></li>
+          <li class="eqx-orb__stage" data-i="4"><span class="eqx-orb__no">05</span><h3>拡がり</h3><p>育った光は、<br>まわりの人へ広がっていく。</p></li>
+        </ol>
+        <div class="eqx-orb__meter" aria-hidden="true"><span>GROWTH</span><i><b></b></i><em class="eqx-orb__pct">01 / 05</em></div>
       </div>
-      <p class="eqx-g3d__hint" aria-hidden="true">ドラッグ・スワイプで回転</p>
     </div>
+  </div>
+  <div class="container">
     <div class="eqx-growth__cols">
       <div data-reveal>
         <img src="images/icon-yoko.png" alt="" width="72" height="72" loading="lazy">
@@ -444,7 +452,8 @@
 <script src="js/effects.js"></script>
 <script src="js/eq.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="js/growth3d.js"></script>
+<script src="js/components/vtimeline.js"></script>
+<script src="js/components/lightcycle.js"></script>
+<script src="js/growth-orb.js"></script>
 </body>
 </html>

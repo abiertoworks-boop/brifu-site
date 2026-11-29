@@ -416,3 +416,139 @@ ol.eqx-four--flow{position:relative;list-style:none;grid-template-columns:repeat
 .eqx-formula{margin-top:clamp(48px,6vw,72px);text-align:center;font-size:clamp(18px,1.8vw,24px);font-weight:700;letter-spacing:.04em;color:#fff}
 .eqx-formula span{color:var(--cyan-300)}
 .eqx-formula small{display:block;margin-top:10px;font-size:15px;font-weight:500;color:rgba(255,255,255,.76)}
+
+/* =========================================================
+   v9（2026年11月）：動画のヒーロー／縦表現スキル／椅子の場面／5つの変化の場面／光サークル／光の球
+   ========================================================= */
+/* ヒーロー：水に沈む球の動画 */
+.eqx-hero__video{width:100%;height:100%;object-fit:cover;object-position:60% 50%;display:block}
+
+/* 01 定義：縦表現スキル */
+.eqx-vt{margin-top:clamp(64px,8vw,112px)}
+.eqx-vt__lead{text-align:center;font-size:clamp(16px,1.5vw,20px);line-height:2;color:rgba(255,255,255,.82)}
+.eqx-vt__lead b{color:#fff}
+
+/* 02 WHY THE HEART：椅子の写真を背景に溶かし、空いている壁に見出し */
+.eqx-heart{padding-top:0}
+.eqx-chairscene{position:relative;min-height:min(92vh,860px);display:flex;align-items:center;overflow:hidden}
+.eqx-chairscene__img{position:absolute;inset:0;-webkit-mask-image:radial-gradient(120% 95% at 40% 50%,#000 45%,transparent 86%);mask-image:radial-gradient(120% 95% at 40% 50%,#000 45%,transparent 86%)}
+.eqx-chairscene__img img{width:100%;height:100%;object-fit:cover;object-position:22% 60%}
+.eqx-chairscene__text{position:relative;z-index:1;padding-left:max(var(--gutter),46%)}
+.eqx-chairscene .eqx-kicker{color:var(--blue-600)}
+.eqx-chairscene .eqx-h2{color:var(--ink-900)}
+.eqx-chairscene .eqx-type{color:var(--ink-700)}
+.eqx-chair{display:none}
+@media (max-width:760px){
+  .eqx-chairscene{display:block;min-height:0}
+  .eqx-chairscene__img{position:relative;height:62vw;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
+  .eqx-chairscene__text{padding:8px var(--gutter) 0}
+}
+/* 「心が変わると、」を2つの場面の間、中央に大きく */
+.eqx-turn{margin:clamp(72px,10vw,140px) 0 clamp(40px,6vw,80px);text-align:center;font-family:'Shippori Mincho','Noto Serif JP',serif;
+  font-size:clamp(36px,6vw,92px);font-weight:500;letter-spacing:.08em;color:var(--ink-900)}
+
+/* 5つの変化：画面いっぱいの場面が、光の輪の中から次々に開く */
+.eqx-live:not(.eqx-static) .eqx-story{height:520vh}
+.eqx-scenes{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;background:var(--navy-950)}
+.eqx-scene{position:absolute;inset:0;margin:0;z-index:calc(var(--k) + 1);--cx:22%;
+  clip-path:circle(0% at var(--cx) 55%);transition:clip-path 1.5s cubic-bezier(.77,0,.18,1)}
+.eqx-scene--r{--cx:78%}
+.eqx-scene.is-on,.eqx-scene.is-past{clip-path:circle(150% at var(--cx) 55%)}
+.eqx-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--o);
+  transform:scale(1.28);transition:transform 2.2s cubic-bezier(.16,1,.3,1),filter 1.2s}
+.eqx-scene.is-on img{transform:scale(calc(1.1 - var(--sp,0) * .08)) translateX(calc((var(--sp,0) - .5) * -2%))}
+.eqx-scene.is-past img{transform:scale(1.02);filter:brightness(.45) blur(2px)}
+/* 光の輪：場面が開くときに、開く縁を光が走る */
+.eqx-scene::after{content:"";position:absolute;left:var(--cx);top:55%;width:10px;height:10px;margin:-5px;border-radius:50%;z-index:3;pointer-events:none;
+  border:2px solid rgba(255,255,255,.9);opacity:0}
+.eqx-scene.is-on::after{animation:sceneRing 1.5s cubic-bezier(.77,0,.18,1)}
+@keyframes sceneRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(320)}}
+.eqx-scene figcaption{position:absolute;top:50%;z-index:2;transform:translateY(-50%);display:grid;gap:14px}
+.eqx-scene--l figcaption{left:max(var(--gutter),6vw)}
+.eqx-scene--r figcaption{right:max(var(--gutter),6vw);text-align:right;justify-items:end}
+.eqx-scene__en{font-family:var(--font-en);font-size:13px;font-weight:500;letter-spacing:.32em;opacity:0;transform:translateY(12px);transition:opacity .8s .7s,transform .8s .7s}
+.eqx-scene__ja{display:grid;gap:4px;font-family:'Shippori Mincho','Noto Serif JP',serif}
+.eqx-scene__ja b{display:block;font-size:clamp(64px,10.5vw,176px);font-weight:600;line-height:1.05;letter-spacing:.02em;overflow:hidden;padding:.06em 0}
+.eqx-scene__ja b i{display:inline-block;font-style:normal;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(.55s + var(--c) * .08s)}
+.eqx-scene__ja > span{font-size:clamp(22px,2.4vw,38px);font-weight:500;letter-spacing:.12em;opacity:0;transition:opacity 1s 1.1s}
+.eqx-scene.is-on .eqx-scene__en{opacity:1;transform:none}
+.eqx-scene.is-on .eqx-scene__ja b i{transform:none}
+.eqx-scene.is-on .eqx-scene__ja > span{opacity:1}
+/* 写真の明るさに合わせた文字色 */
+.eqx-scene:nth-of-type(1),.eqx-scene:nth-of-type(3),.eqx-scene:nth-of-type(5){color:var(--ink-900)}
+.eqx-scene:nth-of-type(1) .eqx-scene__en,.eqx-scene:nth-of-type(3) .eqx-scene__en,.eqx-scene:nth-of-type(5) .eqx-scene__en{color:var(--blue-600)}
+.eqx-scene:nth-of-type(2),.eqx-scene:nth-of-type(4){color:#fff}
+.eqx-scene:nth-of-type(2) .eqx-scene__en,.eqx-scene:nth-of-type(4) .eqx-scene__en{color:var(--cyan-300)}
+/* 下の進み具合 */
+ol.eqx-scenes__nav{list-style:none;position:absolute;left:50%;bottom:clamp(20px,4vh,40px);z-index:10;transform:translateX(-50%);display:flex;gap:clamp(14px,2.4vw,36px);
+  padding:10px 22px;border-radius:999px;background:rgba(4,8,22,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.eqx-scenes__nav li{position:relative;font-size:13px;font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.5);white-space:nowrap;transition:color .5s}
+.eqx-scenes__nav li.is-on{color:#fff}
+.eqx-scenes__nav li.is-on::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:var(--cyan-400);transform-origin:left;transform:scaleX(var(--sp,0))}
+.eqx-scenes__nav li.is-past{color:rgba(255,255,255,.78)}
+@media (max-width:760px){
+  .eqx-scene figcaption{top:auto;bottom:84px;left:0!important;right:0!important;transform:none;padding:90px 22px 0;text-align:left!important;justify-items:start!important;
+    color:#fff;background:linear-gradient(180deg,transparent,rgba(4,8,22,.72) 60%)}
+  .eqx-scene .eqx-scene__en{color:var(--cyan-300)!important}
+  .eqx-scene{color:#fff!important}
+  .eqx-scene__ja b{font-size:clamp(54px,15vw,84px)}
+  ol.eqx-scenes__nav{gap:10px;padding:8px 14px}
+  .eqx-scenes__nav li{font-size:11px}
+}
+/* 動きを減らす設定：5つの場面を縦に並べる */
+.eqx-static .eqx-scenes{height:auto;display:grid;gap:12px;background:none}
+.eqx-static .eqx-scene{position:relative;height:70vh;clip-path:none}
+.eqx-static .eqx-scene img{transform:none}
+.eqx-static .eqx-scene__en,.eqx-static .eqx-scene__ja > span{opacity:1;transform:none}
+.eqx-static .eqx-scene__ja b i{transform:none}
+.eqx-static .eqx-scenes__nav{display:none}
+
+/* 03 理論：光サークル */
+.eqx-lc{margin-top:clamp(48px,6vw,80px)}
+
+/* 05 学ぶほど大きくなる光の球：ひとつの場面として */
+.eqx-growth{padding-bottom:clamp(96px,14vh,160px)}
+.eqx-live:not(.eqx-static) .eqx-orb{height:560vh}
+.eqx-orb{position:relative;margin-top:clamp(40px,6vw,80px)}
+.eqx-orb__sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+  background:radial-gradient(60% 70% at 66% 50%,rgba(31,60,180,.28),transparent 70%),radial-gradient(40% 50% at 50% -10%,rgba(143,216,255,.14),transparent 70%),#030716}
+.eqx-orb__canvas{position:absolute;inset:0;width:100%;height:100%}
+.eqx-orb__ui{position:relative;z-index:2;height:100%;pointer-events:none}
+ol.eqx-orb__stages{list-style:none;position:absolute;left:0;top:50%;transform:translateY(-50%);width:min(440px,42%)}
+.eqx-orb__stage{position:absolute;left:0;top:0;transform:translateY(-50%);opacity:0;filter:blur(6px);transition:opacity .9s,filter .9s,transform 1s var(--ease-out)}
+.eqx-orb__stage.is-on{opacity:1;filter:none;transform:translateY(-50%)}
+.eqx-orb__stage.is-past{transform:translateY(calc(-50% - 40px))}
+.eqx-orb__stage:not(.is-on):not(.is-past){transform:translateY(calc(-50% + 40px))}
+.eqx-orb__no{font-family:var(--font-en);font-size:clamp(48px,5vw,80px);font-weight:200;line-height:1;color:var(--cyan-300)}
+.eqx-orb__stage h3{margin-top:14px;font-family:'Shippori Mincho','Noto Serif JP',serif;font-size:clamp(22px,2.3vw,34px);font-weight:600;line-height:1.5;color:#fff}
+.eqx-orb__stage p{margin-top:14px;font-size:clamp(15px,1.25vw,17px);line-height:2;color:rgba(255,255,255,.82)}
+.eqx-orb__meter{position:absolute;left:0;right:0;bottom:clamp(24px,5vh,48px);display:flex;align-items:center;gap:16px;font-family:var(--font-en);font-size:12px;letter-spacing:.3em;color:rgba(255,255,255,.6)}
+.eqx-orb__meter i{flex:1;max-width:340px;height:1px;background:rgba(255,255,255,.18);position:relative}
+.eqx-orb__meter b{position:absolute;inset:0;background:linear-gradient(90deg,var(--cyan-400),#fff);transform-origin:left;transform:scaleX(.04)}
+.eqx-orb__meter em{font-style:normal;color:#fff}
+@media (max-width:760px){
+  ol.eqx-orb__stages{top:auto;bottom:96px;transform:none;width:auto;right:0}
+  .eqx-orb__stage{top:auto;bottom:0;transform:none}
+  .eqx-orb__stage.is-on{transform:none}.eqx-orb__stage.is-past{transform:translateY(-24px)}.eqx-orb__stage:not(.is-on):not(.is-past){transform:translateY(24px)}
+  .eqx-orb__stage h3{font-size:21px}.eqx-orb__stage p{font-size:14px;line-height:1.85}
+  .eqx-orb__no{font-size:40px}
+}
+/* 動きを減らす設定：止めた球の下に、5つの段階を並べる */
+.eqx-orb.is-static,.eqx-static .eqx-orb{height:auto}
+.eqx-orb.is-static .eqx-orb__sticky{position:relative;height:auto;padding:60vh 0 60px}
+.eqx-orb.is-static ol.eqx-orb__stages{position:relative;top:auto;transform:none;width:auto;display:grid;gap:28px}
+.eqx-orb.is-static .eqx-orb__stage{position:relative;transform:none;opacity:1;filter:none}
+.eqx-orb.is-static .eqx-orb__meter{display:none}
+.eqx-orb.is-static .eqx-orb__canvas{height:60vh}
+/* 人との関係：顔にかからないよう、右下の空いた所へ。長い言葉は少し小さく */
+@media (min-width:761px){
+  .eqx-scene:nth-of-type(5) figcaption{top:auto;bottom:16vh;transform:none}
+  .eqx-scene:nth-of-type(5) .eqx-scene__ja b{font-size:clamp(56px,7.6vw,128px)}
+}
+/* 光の球：文字の側だけ少し暗くして読みやすく。見出しは言葉の途中で折り返さない */
+.eqx-orb__ui::before{content:"";position:absolute;inset:0 auto 0 calc(var(--gutter) * -1);width:min(620px,55vw);pointer-events:none;
+  background:linear-gradient(90deg,rgba(3,7,22,.78),rgba(3,7,22,0))}
+ol.eqx-orb__stages{width:min(540px,46%)}
+.eqx-orb__stage h3,.eqx-orb__stage p{word-break:auto-phrase;line-break:strict}
+@media (max-width:760px){.eqx-orb__ui::before{inset:auto 0 0 0;width:auto;height:60%;background:linear-gradient(0deg,rgba(3,7,22,.85),rgba(3,7,22,0))}}
+.eqx-orb__stage h3 small{display:block;margin-top:6px;font-size:.68em;font-weight:500;letter-spacing:.04em;color:var(--cyan-300)}
