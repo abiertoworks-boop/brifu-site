@@ -86,7 +86,7 @@
   }, '0px 0px -25% 0px');
 
   /* ---------- テキストリビール ---------- */
-  onEnter(document.querySelectorAll('.tr'), function (el) { el.classList.add('is-in'); });
+  onEnter(document.querySelectorAll('.tr, .eqx-four--flow'), function (el) { el.classList.add('is-in'); });
 
   /* ---------- マグネットボタン／3Dチルト（マウスの端末だけ） ---------- */
   if (fine && !reduce) {
