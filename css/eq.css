@@ -259,3 +259,16 @@ ol.eqx-four--flow{position:relative;list-style:none;grid-template-columns:repeat
 }
 @keyframes eqxFlowV{0%{top:0;opacity:0}6%{opacity:1}88%{top:100%;opacity:1}100%{top:100%;opacity:0}}
 @media (prefers-reduced-motion:reduce){.eqx-hero__photo img{animation:none}.eqx-four--flow img{opacity:1;transform:none;animation:none!important}.eqx-four__line i{display:none}}
+
+/* 定義：横向きの女性の写真と言葉を並べる（枠なし） */
+.eqx-define{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.eqx-define__photo{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5}
+.eqx-define__photo img{width:100%;height:100%;object-fit:cover;object-position:40% 40%}
+.eqx-define .eqx-redefine{margin-top:0}
+@media (max-width:900px){.eqx-define{grid-template-columns:1fr}.eqx-define__photo{aspect-ratio:3/2}}
+/* WHY THE HEART：誰も座っていない椅子 */
+.eqx-chair{position:relative;margin:clamp(40px,5vw,64px) 0 0;border-radius:20px;overflow:hidden;aspect-ratio:21/9}
+.eqx-chair img{width:100%;height:100%;object-fit:cover;object-position:30% 60%;transition:transform 1.6s var(--ease-out)}
+.eqx-chair figcaption{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(20px,4vw,48px);font-family:'Shippori Mincho','Noto Serif JP',serif;font-size:clamp(17px,1.8vw,26px);color:var(--ink-900);letter-spacing:.06em}
+@media (max-width:760px){.eqx-chair{aspect-ratio:4/3}.eqx-chair figcaption{left:20px;right:20px;bottom:16px;font-size:16px}}
+.eqx-define__photo img{object-position:30% 35%}
