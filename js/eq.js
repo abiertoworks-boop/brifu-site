@@ -55,6 +55,7 @@
   var story = document.querySelector('[data-story]');
   var words = story ? [].slice.call(story.querySelectorAll('.eqx-story__slot b')) : [];
   var storyItems = story ? [].slice.call(story.querySelectorAll('.eqx-story__list li')) : [];
+  var slides = story ? [].slice.call(story.querySelectorAll('.eqx-slide')) : [];
   var storyIdx = -1;
   function updateStory() {
     if (!story) return;
@@ -63,6 +64,7 @@
     storyIdx = i;
     words.forEach(function (w, k) { w.classList.toggle('is-on', k === i); w.classList.toggle('is-past', k < i); });
     storyItems.forEach(function (li, k) { li.classList.toggle('is-on', k === i); });
+    slides.forEach(function (f, k) { f.classList.toggle('is-on', k === i); f.classList.toggle('is-past', k < i); });
   }
 
   /* ---------- スクロールテリング②：EQ認識理論の循環 ---------- */
@@ -97,6 +99,9 @@
     nodes.forEach(function (n, k) { n.classList.toggle('is-on', k <= i); });
     labels.forEach(function (n, k) { n.classList.toggle('is-on', k <= i); });
     if (numEl) numEl.textContent = ('0' + (i + 1)).slice(-2);
+    var halo = cycle && cycle.querySelector('.eqx-cycle__halo');
+    if (halo && nodes[i]) { halo.setAttribute('cx', nodes[i].getAttribute('cx')); halo.setAttribute('cy', nodes[i].getAttribute('cy')); halo.classList.remove('is-pulse'); void halo.getBoundingClientRect(); halo.classList.add('is-pulse'); }
+    nodes.forEach(function (n, k) { n.classList.toggle('is-cur', k === i); });
     if (nameEl) nameEl.textContent = steps[i].getAttribute('data-step');
   }
   function updateCycle() {
