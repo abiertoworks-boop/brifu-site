@@ -807,7 +807,8 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 52px) 52px);pointer-ev
 .contact-cta__actions{margin-top:38px;display:flex;flex-wrap:wrap;gap:14px}
 .contact-cta__mail{margin-top:18px;font-size:14px;color:rgba(255,255,255,.66);letter-spacing:.04em}
 .contact-cta__mail a{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4)}
-.contact-cta__photo{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:3/2}
+/* 左辺を短く、右辺を長くした台形の枠で、奥から手前へ向かう奥行きを出す */
+.contact-cta__photo{margin:0;overflow:hidden;aspect-ratio:5/4;clip-path:polygon(0 18%,100% 0,100% 100%,0 82%)}
 .contact-cta__photo img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* ボタン：大きく・はっきり・押せる面がわかる（白地×濃紺文字でいちばん読みやすい組み合わせ） */
@@ -831,7 +832,7 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 52px) 52px);pointer-ev
 .cta-btn:active{transform:translateY(0) scale(.98)}
 @media (max-width:900px){
   .contact-cta__grid{grid-template-columns:1fr}
-  .contact-cta__photo{order:-1;border-radius:20px}
+  .contact-cta__photo{order:-1;aspect-ratio:3/2;clip-path:polygon(0 12%,100% 0,100% 100%,0 88%)}
 }
 @media (max-width:560px){
   .contact-cta__actions{flex-direction:column;align-items:stretch}

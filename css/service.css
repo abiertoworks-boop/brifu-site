@@ -8,7 +8,7 @@
    ・つながり：大きな文字と、伸びる線
    DESIGN_RULES.md の禁止事項（影・光彩・フチ文字・色帯・装飾線・小さすぎる文字）は使わない。
    ========================================================= */
-.svx{--R:clamp(90px,9vw,150px);--night:#040816}
+.svx{--night:#040816}
 .svx .area--academy{--cl:#62d6ec}.svx .area--humanity{--cl:#b6a5ff}.svx .area--eqtm{--cl:#57d69b}.svx .area--nexus{--cl:#f1b273}
 
 .svx-kicker{font-family:var(--font-en);font-size:13px;font-weight:600;letter-spacing:.3em;color:var(--blue-600)}
@@ -58,10 +58,11 @@
 .svx-gate .svx-link{color:#fff}
 .svx-panels{margin-top:clamp(36px,4vw,56px);padding:0 var(--gutter);display:flex;gap:12px;height:clamp(460px,74vh,740px);list-style:none}
 .svx-panel{flex:1 1 0;min-width:0;transition:flex-grow .8s var(--ease-out)}
-.svx-panel a{position:relative;display:block;height:100%;overflow:hidden;border-radius:0 var(--R) 0 0;color:#fff}
+/* フォルダ型：左上のタブに番号。タブの右は斜めに下がる */
+.svx-panel a{--tab:58px;position:relative;display:block;height:100%;overflow:hidden;color:#fff;clip-path:polygon(0 0,min(46%,150px) 0,calc(min(46%,150px) + 34px) var(--tab),100% var(--tab),100% 100%,0 100%)}
 .svx-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:brightness(.62) saturate(.9);transition:transform 1.2s var(--ease-out),filter .8s}
 .svx-panel a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,8,22,.92) 0%,rgba(4,8,22,.4) 48%,rgba(4,8,22,0) 75%)}
-.svx-panel__no{position:absolute;z-index:1;top:26px;left:28px;font-family:var(--font-en);font-size:clamp(36px,3.4vw,52px);font-weight:300;line-height:1;color:var(--cl)}
+.svx-panel__no{position:absolute;z-index:1;top:12px;left:22px;font-family:var(--font-en);font-size:clamp(30px,2.6vw,40px);font-weight:300;line-height:1;color:var(--cl)}
 .svx-panel__body{position:absolute;z-index:1;left:28px;right:28px;bottom:30px;display:grid;gap:10px}
 .svx-panel__name{font-family:var(--font-en);font-size:clamp(22px,2vw,32px);font-weight:600;line-height:1.2}
 .svx-panel__catch{font-size:16px;font-weight:700;line-height:1.7;color:var(--cl)}
@@ -98,7 +99,7 @@
   .svx-paths a:hover .svx-paths__want{transform:translateX(14px);color:var(--c)}
   .svx-paths a:hover .svx-paths__to i{transform:translateX(6px);background:var(--c);color:#fff}
 }
-.svx-float{position:fixed;left:0;top:0;z-index:5;width:clamp(220px,20vw,320px);aspect-ratio:3/2;margin:0;overflow:hidden;border-radius:0 70px 0 0;pointer-events:none;opacity:0;transform:translate3d(-50%,-50%,0) scale(.85);transition:opacity .35s,transform .5s var(--ease-out)}
+.svx-float{position:fixed;left:0;top:0;z-index:5;width:clamp(220px,20vw,320px);aspect-ratio:3/2;margin:0;overflow:hidden;clip-path:polygon(0 0,40% 0,calc(40% + 22px) 30px,100% 30px,100% 100%,0 100%);pointer-events:none;opacity:0;transform:translate3d(-50%,-50%,0) scale(.85);transition:opacity .35s,transform .5s var(--ease-out)}
 .svx-float img{width:100%;height:100%;object-fit:cover}
 .svx-float.is-on{opacity:1}
 @media (max-width:760px){.svx-paths a{grid-template-columns:1fr;gap:12px}}
@@ -107,8 +108,9 @@
 .svx-area--rev{background:var(--ice-100,#eef4ff)}
 .svx-area__grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,104px);align-items:start}
 .svx-area--rev .svx-area__photo{order:2}
-.svx-area__photo{position:sticky;top:110px;margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:0 var(--R) 0 0}
-.svx-area--rev .svx-area__photo{border-radius:var(--R) 0 0 0}
+/* 章の写真もフォルダ型。左右が入れ替わる章では、タブも右へ */
+.svx-area__photo{--tab:clamp(44px,4.4vw,64px);position:sticky;top:110px;margin:0;aspect-ratio:4/5;overflow:hidden;clip-path:polygon(0 0,42% 0,calc(42% + 40px) var(--tab),100% var(--tab),100% 100%,0 100%)}
+.svx-area--rev .svx-area__photo{clip-path:polygon(0 var(--tab),calc(58% - 40px) var(--tab),58% 0,100% 0,100% 100%,0 100%)}
 .svx-area__photo img{width:100%;height:100%;object-fit:cover}
 .svx-area__no{font-family:var(--font-en);font-size:clamp(72px,9vw,140px);font-weight:200;line-height:.9;color:var(--c)}
 .svx-area__name{margin-top:14px;font-family:var(--font-en);font-size:14px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--c)}
