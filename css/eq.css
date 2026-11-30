@@ -271,7 +271,7 @@ ol.eqx-four--flow{position:relative;list-style:none;grid-template-columns:repeat
 .eqx-chair img{width:100%;height:100%;object-fit:cover;object-position:30% 60%;transition:transform 1.6s var(--ease-out)}
 .eqx-chair figcaption{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(20px,4vw,48px);font-family:'Shippori Mincho','Noto Serif JP',serif;font-size:clamp(17px,1.8vw,26px);color:var(--ink-900);letter-spacing:.06em}
 @media (max-width:760px){.eqx-chair{aspect-ratio:4/3}.eqx-chair figcaption{left:20px;right:20px;bottom:16px;font-size:16px}}
-.eqx-define__photo img{object-position:30% 35%}
+.eqx-define__photo img{object-position:27% 50%}
 
 /* =========================================================
    v7（2026年11月）
@@ -404,7 +404,7 @@ ol.eqx-four--flow{position:relative;list-style:none;grid-template-columns:repeat
 .eqx-mq__item small{font-family:var(--font-en);font-size:12px;font-weight:500;letter-spacing:.3em;color:var(--blue-600)}
 .eqx-mq__item b{font-family:'Shippori Mincho','Noto Serif JP',serif;font-size:clamp(38px,5.4vw,80px);font-weight:500;line-height:1.15;letter-spacing:.04em;color:var(--ink-900)}
 .eqx-mq__arr{flex:none;width:clamp(70px,8vw,120px);height:auto;fill:none;stroke:var(--blue-400);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.eqx-marquee:hover .eqx-marquee__track{animation-play-state:running;animation-duration:90s}
+.eqx-marquee:hover .eqx-marquee__track{animation-play-state:running}
 @keyframes eqxMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 /* 横成長・縦成長：EQ Platform の説明 */
@@ -552,3 +552,63 @@ ol.eqx-orb__stages{width:min(540px,46%)}
 .eqx-orb__stage h3,.eqx-orb__stage p{word-break:auto-phrase;line-break:strict}
 @media (max-width:760px){.eqx-orb__ui::before{inset:auto 0 0 0;width:auto;height:60%;background:linear-gradient(0deg,rgba(3,7,22,.85),rgba(3,7,22,0))}}
 .eqx-orb__stage h3 small{display:block;margin-top:6px;font-size:.68em;font-weight:500;letter-spacing:.04em;color:var(--cyan-300)}
+
+/* =========================================================
+   v10
+   ========================================================= */
+/* 02 WHY THE HEART：湖に浮かぶ椅子。空の余白に見出し2行・説明2行（説明はフェードイン） */
+@media (min-width:761px){
+  .eqx-chairscene{min-height:min(118vh,1040px);align-items:flex-start}
+  /* 写真は少し下げ、上は空ごと背景に溶かす。見出しは淡い空の上に置く */
+  .eqx-chairscene__img{inset:auto 0 0 0;top:20%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 86%,transparent 100%)}
+  .eqx-chairscene__img img{object-position:28% 50%}
+}
+.eqx-chairscene__text{padding-top:clamp(120px,15vh,170px);padding-left:max(var(--gutter),44%)}
+.eqx-chairscene .eqx-h2{font-size:clamp(30px,3.3vw,50px)}
+.eqx-chairscene .eqx-h2 .tr-line,.eqx-chairscene .eqx-type{white-space:nowrap}
+.eqx-chairscene .eqx-type{margin-top:22px;color:var(--ink-900)}
+@media (max-width:760px){
+  .eqx-chairscene{min-height:0}
+  .eqx-chairscene__img{height:64vw;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+  .eqx-chairscene__img img{object-position:24% 50%}
+  .eqx-chairscene__text{padding:12px var(--gutter) 0}
+  .eqx-chairscene .eqx-h2{font-size:clamp(23px,6.4vw,30px)}
+  .eqx-chairscene .eqx-type{font-size:16px}
+}
+
+/* 05 統合の一文を、このブロックの結論として大きく */
+.eqx-formula{margin-top:clamp(80px,10vw,140px);text-align:center;color:#fff}
+.eqx-formula__eq{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.15em .45em;font-family:'Shippori Mincho','Noto Serif JP',serif;font-size:clamp(26px,3.8vw,56px);font-weight:500;letter-spacing:.04em;line-height:1.4}
+.eqx-formula__eq span{color:var(--cyan-300)}
+.eqx-formula__eq i{font-style:normal;font-size:.62em;color:rgba(255,255,255,.5)}
+.eqx-formula__msg{margin-top:clamp(18px,2.2vw,30px);font-family:'Shippori Mincho','Noto Serif JP',serif;font-size:clamp(20px,2.5vw,36px);font-weight:500;line-height:1.7;color:rgba(255,255,255,.86)}
+.eqx-formula__msg b{font-weight:700;color:#fff;transition:color 1.2s ease 1.4s}
+.eqx-formula.is-in .eqx-formula__msg b{color:var(--cyan-300)}
+.eqx-formula__g{display:inline-flex;align-items:baseline;gap:.45em;white-space:nowrap}
+.eqx-formula__g > *{display:inline-block;opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.eqx-formula.is-in .eqx-formula__g > *{opacity:1;transform:none}
+.eqx-formula__g:first-child > :nth-child(2){transition-delay:.12s}.eqx-formula__g:first-child > :nth-child(3){transition-delay:.24s}
+.eqx-formula__g + .eqx-formula__g > :nth-child(1){transition-delay:.36s}.eqx-formula__g + .eqx-formula__g > :nth-child(2){transition-delay:.48s}
+.eqx-formula__g + .eqx-formula__g > :nth-child(3){transition-delay:.6s}.eqx-formula__g + .eqx-formula__g > :nth-child(4){transition-delay:.72s}
+.eqx-formula .sp-only{display:none}
+@media (max-width:760px){.eqx-formula .sp-only{display:inline}}
+@media (prefers-reduced-motion:reduce){.eqx-formula__g > *{opacity:1;transform:none;transition:none}.eqx-formula__msg b{transition:none}}
+
+/* 06 RIPPLE：矢印は画像。速さはJSでなめらかに変える（ホバーで止めたり、速さを急に変えたりしない） */
+.eqx-mq__arr{width:clamp(72px,7.5vw,112px);height:auto;stroke:none}
+
+/* 06 RIPPLE のカード：右上だけ大きな曲線。曲線に沿って項目名を置く */
+.eqx-card{--R:clamp(150px,13vw,196px);border-radius:0 var(--R) 0 0}
+.eqx-card__arc{position:absolute;top:0;right:0;z-index:2;width:var(--R);height:var(--R);overflow:visible;pointer-events:none}
+.eqx-card__arc text{font-family:var(--font-en);font-size:14px;font-weight:600;letter-spacing:.24em;fill:var(--blue-600)}
+.eqx-card:nth-child(even) .eqx-card__arc text{fill:var(--cyan-400)}
+.eqx-card__body{padding-top:calc(var(--R) * .62);padding-right:calc(var(--R) * .42)}
+.eqx-card h3{margin-top:0}
+.eqx-card .lp{margin-top:22px;font-family:'Shippori Mincho','Noto Serif JP',serif;font-size:16px;line-height:1.9;color:var(--blue-700,#1f3f8f)}
+.eqx-card:nth-child(even) .lp{color:var(--cyan-300)}
+@media (max-width:900px){
+  .eqx-card__img{order:2}
+  .eqx-card__body{order:1;padding:calc(var(--R) * .6) calc(var(--R) * .36) 28px 24px}
+}
+.eqx-card .lead{color:inherit}   /* 全体の .lead（白文字）を受けないように：白いカードで見えなかった */
+.eqx-card__arc{transition:opacity .3s linear}

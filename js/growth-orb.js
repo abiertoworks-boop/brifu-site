@@ -1,12 +1,16 @@
 /* =========================================================
    BrifuのEQ「05 — TWO WAYS TO GROW」：学ぶほど大きくなる光の球（Three.js r128）
-   スクロールで5つの段階を進む。参考：扉が砕けて結晶のかけらになり、光の軸のまわりで球になる映像。
-   01 学びのかけら … 結晶のかけらが空間にばらばらに漂う。中心の光はまだ小さい
-   02 横成長       … かけらが中心のまわりに集まり、横に回る帯になる
-   03 縦成長       … 中心を一本の光の軸が上下に貫く。光が強くなる
-   04 統合         … かけらが球の殻になり、中の光が大きく育つ
-   05 拡がり       … 殻がほどけて外へ広がり、光の波がまわりへ伝わる
-   画面の外では止まる。「動きを減らす」設定では 04 の状態で止めて表示する。
+   参考：①ガラスの球の中に星雲が浮かび、右上から光の筋が差す映像
+         ②砕けたかけらが、縦の光の軸のまわりを回りながら球の形になる映像
+   スクロールで5つの段階を進む。
+   01 学びのかけら … 不揃いなかけらが空間に漂う。中心の光はまだ小さい
+   02 横成長       … かけらが光の球のまわりに集まり、横の軌道を回りはじめる
+   03 縦成長       … 球を一本の光の軸が上下に貫く。球が育つ
+   04 統合         … かけらの軌道が球をつつむ殻になり、球のまわりを回り続ける
+   05 拡がり       … 軌道が外へ広がり、光の波がまわりへ伝わる
+   光の当たり方：右上から差す光の筋と、球そのものの光が光源。
+   かけらは光源を向いた面が明るく、裏の面は暗い。球の裏側に回ったかけらは、ガラス越しに暗く見える。
+   画面の外では止まる。「動きを減らす」設定では 04 の状態を1枚の絵として表示する。
    ========================================================= */
 (function () {
   'use strict';
@@ -20,6 +24,7 @@
   var THREE = window.THREE;
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var ease = function (t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  var mix = function (a, b, t) { return a + (b - a) * t; };
 
   // 文字の段階は、WebGL がなくても動かす
   var cur = -1;
@@ -33,169 +38,303 @@
     return clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
   }
   if (reduce) { box.classList.add('is-static'); setStage(3); }
-
   if (!THREE) { window.addEventListener('scroll', function () { setStage(Math.min(4, Math.floor(progress() * 5))); }, { passive: true }); return; }
 
   var renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); } catch (e) { return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(DPR);
   renderer.setClearColor(0x000000, 0);
   var scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x030716, 0.045);
-  var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
-  camera.position.set(0, 0.6, 12);
+  var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
+  camera.position.set(0, 0.4, 12);
   var world = new THREE.Group(); scene.add(world);
 
-  // 光源：結晶の面が青と紫に光る
-  scene.add(new THREE.AmbientLight(0x1a2450, 1.0));
-  var keyL = new THREE.PointLight(0x9fdcff, 2.4, 30); world.add(keyL);           // 中心の光（育つ）
-  var rim1 = new THREE.DirectionalLight(0x6a5cff, 0.9); rim1.position.set(-6, 4, -3); scene.add(rim1);
-  var rim2 = new THREE.DirectionalLight(0x3fb8ff, 0.7); rim2.position.set(6, -3, 4); scene.add(rim2);
+  /* ---------- 光源 ---------- */
+  // 右上から差す光の筋の向き（球から光源へ向かう向き）
+  var LD = new THREE.Vector3(5, 8, 3).normalize();
+  scene.add(new THREE.HemisphereLight(0x2a2f6a, 0x05060f, 0.35));          // 裏の面は暗いまま
+  var sun = new THREE.DirectionalLight(0xd9c8ff, 1.5); sun.position.copy(LD).multiplyScalar(10); world.add(sun);
+  var orbLight = new THREE.PointLight(0xb08cff, 2, 9, 1.6); world.add(orbLight); // 球そのものの光
 
-  // ぼかした丸（光の芯・波・粒に使う）
-  var dot = (function () {
+  /* ---------- 共通のテクスチャ ---------- */
+  function radial(stops) {
     var c = document.createElement('canvas'); c.width = c.height = 128;
     var g = c.getContext('2d'), grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-    grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(.25, 'rgba(255,255,255,.7)');
-    grd.addColorStop(.6, 'rgba(255,255,255,.12)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+    stops.forEach(function (s) { grd.addColorStop(s[0], s[1]); });
     g.fillStyle = grd; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c);
-  })();
-  var glow = function (color, size, op) {
-    var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: color, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false }));
-    s.scale.set(size, size, 1); return s;
-  };
-
-  // 中心の光の球（芯・ガラスの殻・外の光）
-  var core = new THREE.Group(); world.add(core);
-  var coreMesh = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uP: { value: 0 }, uT: { value: 0 } },
-    vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
-    fragmentShader: 'uniform float uP; uniform float uT; varying vec3 vN; varying vec3 vV; void main(){ float f=pow(1.-abs(dot(vN,vV)),2.2); vec3 c=mix(vec3(.55,.85,1.),vec3(.75,.7,1.),.5+.5*sin(uT*.6)); gl_FragColor=vec4(c*(.6+f), (f*1.2+.18)*(.35+uP*.65)); }'
-  }));
-  var coreGlow = glow(0xbfe9ff, 6, 0.6), coreHot = glow(0xffffff, 2.2, 0.9);
-  core.add(coreMesh, coreGlow, coreHot);
-
-  // 光の軸（縦成長）
-  var axisMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
-  var axis = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1, 8), axisMat); world.add(axis);
-  var axisGlow = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1, 12, 1, true),
-    new THREE.MeshBasicMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); world.add(axisGlow);
-
-  // 横成長の帯（集まったかけらの軌道）
-  var belt = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.006, 6, 220),
-    new THREE.MeshBasicMaterial({ color: 0x8fd8ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
-  belt.rotation.x = Math.PI / 2; world.add(belt);
-
-  // 結晶のかけら（InstancedMesh）
-  var N = small ? 260 : 520;
-  var geo = new THREE.TetrahedronGeometry(0.16, 0);
-  var mat = new THREE.MeshPhongMaterial({ color: 0x3a5cff, emissive: 0x18206a, specular: 0xbfe6ff, shininess: 90, flatShading: true, transparent: true, opacity: 0.95 });
-  var shards = new THREE.InstancedMesh(geo, mat, N); world.add(shards);
-  var col = new THREE.Color();
-  var A = [], B = [], C = [], D = [], spin = [], scl = [];
-  var golden = Math.PI * (3 - Math.sqrt(5));
-  for (var i = 0; i < N; i++) {
-    // 01 ばらばら
-    A.push(new THREE.Vector3((Math.random() - .5) * 26, (Math.random() - .5) * 14, (Math.random() - .5) * 16 - 2));
-    // 02 横の帯
-    var a = Math.random() * Math.PI * 2, r = 2.7 + Math.random() * 0.9;
-    B.push(new THREE.Vector3(Math.cos(a) * r, (Math.random() - .5) * 0.5, Math.sin(a) * r));
-    // 04 球の殻（等間隔に）
-    var y = 1 - (i / (N - 1)) * 2, rr = Math.sqrt(1 - y * y), th = golden * i;
-    C.push(new THREE.Vector3(Math.cos(th) * rr, y, Math.sin(th) * rr).multiplyScalar(2.25 + Math.random() * 0.18));
-    // 05 外へ広がる
-    D.push(C[i].clone().normalize().multiplyScalar(7 + Math.random() * 7));
-    spin.push(new THREE.Vector3(Math.random(), Math.random(), Math.random()).multiplyScalar(1.6));
-    scl.push(0.55 + Math.random() * 1.1);
-    col.setHSL(0.6 + Math.random() * 0.12, 0.85, 0.45 + Math.random() * 0.25); shards.setColorAt(i, col);
   }
-  if (shards.instanceColor) shards.instanceColor.needsUpdate = true;
+  var dot = radial([[0, 'rgba(255,255,255,1)'], [.22, 'rgba(255,255,255,.75)'], [.55, 'rgba(255,255,255,.12)'], [1, 'rgba(255,255,255,0)']]);
+  // 星雲のガス：いくつもの淡い丸を重ねた、むらのある雲
+  function cloudTex(seed) {
+    var c = document.createElement('canvas'); c.width = c.height = 256;
+    var g = c.getContext('2d'), rnd = mulberry(seed);
+    for (var i = 0; i < 34; i++) {
+      var a = rnd() * Math.PI * 2, d = Math.pow(rnd(), 1.4) * 70, x = 128 + Math.cos(a) * d, y = 128 + Math.sin(a) * d, r = 18 + rnd() * 52;
+      var grd = g.createRadialGradient(x, y, 0, x, y, r);
+      grd.addColorStop(0, 'rgba(255,255,255,' + (0.05 + rnd() * 0.12).toFixed(3) + ')'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+    }
+    var m = g.createRadialGradient(128, 128, 60, 128, 128, 128);    // 外側は消す
+    m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)');
+    g.globalCompositeOperation = 'destination-out'; g.fillStyle = m; g.fillRect(0, 0, 256, 256);
+    return new THREE.CanvasTexture(c);
+  }
+  function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var rnd = mulberry(7);
 
-  // 光の波（05 で外へ伝わる）
+  /* ---------- 光の球：ガラスの殻と、中の星雲 ---------- */
+  var core = new THREE.Group(); world.add(core);
+  var glassMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uL: { value: new THREE.Vector3() }, uB: { value: 0.5 } },
+    vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
+    fragmentShader: [
+      'uniform vec3 uL; uniform float uB; varying vec3 vN; varying vec3 vV;',
+      'void main(){',
+      '  float f = 1.0 - max(dot(vN, vV), 0.0);',
+      '  float rim = pow(f, 3.0);',
+      '  float edge = smoothstep(.86, 1.0, f);',
+      '  float lit = pow(max(dot(vN, uL), 0.0), 5.0);',                     // 光の筋が当たる右上が明るい
+      '  float spec = pow(max(dot(reflect(-uL, vN), vV), 0.0), 60.0);',       // 小さなハイライト
+      '  vec3 c = mix(vec3(.45,.4,1.), vec3(.85,.8,1.), rim) ;',
+      '  float a = (.05 + rim * .55 + edge * .5 + lit * .22) * uB + spec * .9;',
+      '  gl_FragColor = vec4(c, a);',
+      '}'].join('\n')
+  });
+  var glass = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), glassMat); core.add(glass);
+
+  // 星雲の粒（大きさと色がそれぞれ違う）
+  var NB = small ? 900 : 1600;
+  var nbPos = new Float32Array(NB * 3), nbCol = new Float32Array(NB * 3), nbSize = new Float32Array(NB), nbTw = new Float32Array(NB);
+  var palette = [new THREE.Color('#b45cff'), new THREE.Color('#7a5cff'), new THREE.Color('#4fb8ff'), new THREE.Color('#e070ff'), new THREE.Color('#ffffff')];
+  var gauss = function () { return (rnd() + rnd() + rnd() - 1.5) / 1.5; };
+  for (var i = 0; i < NB; i++) {
+    var v = new THREE.Vector3(), kind = rnd();
+    if (kind < 0.45) v.set(gauss(), gauss() * 0.8, gauss()).multiplyScalar(0.45);              // 中心のかたまり
+    else if (kind < 0.85) {                                                                         // うずを巻く筋
+      var arm = Math.floor(rnd() * 3), t = rnd(), ang = arm * 2.1 + t * 3.2;
+      v.set(Math.cos(ang) * t * 0.85, (rnd() - .5) * 0.35 + Math.sin(ang * 1.7) * 0.18, Math.sin(ang) * t * 0.85);
+      v.add(new THREE.Vector3(gauss(), gauss(), gauss()).multiplyScalar(0.08));
+    } else v.set(rnd() - .5, rnd() - .5, rnd() - .5).normalize().multiplyScalar(Math.cbrt(rnd()) * 0.9); // 散らばる星
+    if (v.length() > 0.9) v.setLength(0.9 * rnd());
+    nbPos[i * 3] = v.x; nbPos[i * 3 + 1] = v.y; nbPos[i * 3 + 2] = v.z;
+    var c = palette[Math.floor(rnd() * (kind > 0.85 ? 5 : 4))];
+    nbCol[i * 3] = c.r; nbCol[i * 3 + 1] = c.g; nbCol[i * 3 + 2] = c.b;
+    nbSize[i] = rnd() < 0.04 ? 2.2 + rnd() * 2 : 0.45 + rnd() * 1.1;
+    nbTw[i] = rnd() * 6.28;
+  }
+  var nbGeo = new THREE.BufferGeometry();
+  nbGeo.setAttribute('position', new THREE.BufferAttribute(nbPos, 3));
+  nbGeo.setAttribute('color', new THREE.BufferAttribute(nbCol, 3));
+  nbGeo.setAttribute('aSize', new THREE.BufferAttribute(nbSize, 1));
+  nbGeo.setAttribute('aTw', new THREE.BufferAttribute(nbTw, 1));
+  var nbMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true,
+    uniforms: { uS: { value: 1 }, uT: { value: 0 }, uB: { value: 0.5 }, uMap: { value: dot } },
+    vertexShader: 'attribute float aSize; attribute float aTw; uniform float uS; uniform float uT; varying vec3 vC; varying float vA; void main(){ vC=color; vec4 mv=modelViewMatrix*vec4(position,1.); vA=.55+.45*sin(uT*1.6+aTw); gl_PointSize=aSize*uS*(10./-mv.z); gl_Position=projectionMatrix*mv; }',
+    fragmentShader: 'uniform sampler2D uMap; uniform float uB; varying vec3 vC; varying float vA; void main(){ vec4 t=texture2D(uMap,gl_PointCoord); gl_FragColor=vec4(vC, t.a*vA*uB); }'
+  });
+  var nebula = new THREE.Points(nbGeo, nbMat); core.add(nebula);
+
+  // 星雲のガス（紫・青・桃）と、中心の光
+  var gases = [];
+  [['#7d4dff', 0.0, 1.5, 11], ['#3f7bff', 0.9, 1.3, 23], ['#d45bff', 2.1, 1.2, 37], ['#5fd0ff', 3.6, 0.95, 51]].forEach(function (g) {
+    var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTex(g[3]), color: g[0], transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }));
+    s.scale.setScalar(g[2]); s.material.rotation = g[1]; s.userData.r = g[1]; core.add(s); gases.push(s);
+  });
+  var heart = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xe8dcff, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }));
+  heart.scale.setScalar(0.4); core.add(heart);
+  var halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0x6f5cff, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }));
+  halo.scale.setScalar(4.2); core.add(halo);
+
+  /* ---------- 右上から差す光の筋 ---------- */
+  var beamH = 26;
+  var beamMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    uniforms: { uA: { value: 0.15 } },
+    vertexShader: 'varying vec3 vN; varying vec3 vV; varying float vY; void main(){ vY=uv.y; vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
+    fragmentShader: 'uniform float uA; varying vec3 vN; varying vec3 vV; varying float vY; void main(){ float face=pow(abs(dot(vN,vV)),2.2); float len=smoothstep(.0,.28,vY)*(1.-smoothstep(.8,1.,vY)); gl_FragColor=vec4(vec3(.62,.55,1.), face*len*uA); }'
+  });
+  var beam = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 2.3, beamH, 48, 1, true), beamMat);
+  beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), LD);
+  beam.position.copy(LD).multiplyScalar(beamH / 2 - 4);
+  beam.renderOrder = 5; world.add(beam);
+
+  /* ---------- 縦の光の軸（縦成長）：芯・にじみ・流れる光・端は消える ---------- */
+  var axisMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uOn: { value: 0 }, uT: { value: 0 }, uW: { value: 1 } },
+    vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: [
+      'uniform float uOn; uniform float uT; uniform float uW; varying vec2 vU;',
+      'void main(){',
+      '  float x = (vU.x - .5) * uW;',
+      '  float y = vU.y;',
+      '  float reveal = 1. - smoothstep(uOn * .5 - .04, uOn * .5, abs(y - .5));',   // 中心から上下へ伸びる
+      '  float ends = smoothstep(0., .22, y) * smoothstep(1., .78, y);',
+      '  float core = exp(-pow(x / .010, 2.));',
+      '  float glow = exp(-pow(x / .09, 2.)) * .32 + exp(-pow(x / .34, 2.)) * .08;',
+      '  float run = 0.;',
+      '  for (int k = 0; k < 3; k++) { float p = fract(uT * .09 + float(k) / 3.); run += exp(-pow((y - p) / .035, 2.)); }',
+      '  vec3 col = mix(vec3(.55,.75,1.), vec3(1.), core);',
+      '  float a = (core * (.85 + run * .6) + glow * (1. + run * 1.4)) * ends * reveal;',
+      '  gl_FragColor = vec4(col, a);',
+      '}'].join('\n')
+  });
+  var axis = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1), axisMat); axis.renderOrder = 4; scene.add(axis);
+
+  /* ---------- 不揃いなかけら：形の違う6種類。数は少なめ ---------- */
+  function chipGeo(seed) {
+    var r = mulberry(seed);
+    var g = r() < 0.5 ? new THREE.IcosahedronGeometry(1, 0) : new THREE.DodecahedronGeometry(1, 0);
+    var pos = g.attributes.position, seen = {};
+    var sx = 0.8 + r() * 0.5, sy = 0.35 + r() * 0.35, sz = 0.6 + r() * 0.5;          // 平たい破片
+    for (var i = 0; i < pos.count; i++) {
+      var k = pos.getX(i).toFixed(3) + ',' + pos.getY(i).toFixed(3) + ',' + pos.getZ(i).toFixed(3);
+      if (!seen[k]) seen[k] = 0.62 + r() * 0.6;                                        // 頂点ごとにでこぼこ
+      var j = seen[k];
+      pos.setXYZ(i, pos.getX(i) * sx * j, pos.getY(i) * sy * j, pos.getZ(i) * sz * j);
+    }
+    g.computeVertexNormals(); return g;
+  }
+  var shardMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.34, metalness: 0.18, flatShading: true, emissive: 0x070a22 });
+  var TYPES = 6, N = small ? 120 : 210, per = Math.ceil(N / TYPES), meshes = [], shards = [];
+  for (var m = 0; m < TYPES; m++) {
+    var im = new THREE.InstancedMesh(chipGeo(101 + m * 17), shardMat, per);
+    im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); world.add(im); meshes.push(im);
+  }
+  var col = new THREE.Color();
+  for (var n = 0; n < TYPES * per; n++) {
+    var u = 0.06 + rnd() * 0.88;
+    var sd = {
+      mesh: meshes[n % TYPES], idx: Math.floor(n / TYPES),
+      A: new THREE.Vector3((rnd() - .5) * 22, (rnd() - .5) * 12, (rnd() - .5) * 12 - 1),      // 01 漂う位置
+      th: rnd() * Math.PI * 2,                                                                // 軌道の角度
+      w: 0.16 + rnd() * 0.2,                                                                   // 回る速さ
+      phB: Math.PI / 2 + (rnd() - .5) * 0.42,                                                 // 02 横の軌道
+      phS: Math.acos(1 - 2 * u),                                                              // 04 殻の上の位置
+      rB: rnd(), rS: rnd(), rD: rnd(),
+      size: 0.1 + Math.pow(rnd(), 1.8) * 0.17,
+      spin: new THREE.Vector3(rnd() - .5, rnd() - .5, rnd() - .5).multiplyScalar(1.4),
+      rot: new THREE.Euler(rnd() * 6, rnd() * 6, rnd() * 6),
+      base: new THREE.Color().setHSL(0.62 + rnd() * 0.13, 0.75, 0.5 + rnd() * 0.2)
+    };
+    shards.push(sd);
+    sd.mesh.setColorAt(sd.idx, sd.base);
+  }
+  meshes.forEach(function (im) { if (im.instanceColor) { im.instanceColor.setUsage(THREE.DynamicDrawUsage); im.instanceColor.needsUpdate = true; } });
+
+  /* ---------- 光の波（05）と背景の星 ---------- */
   var waves = [];
   for (var w = 0; w < 3; w++) {
-    var ring = new THREE.Mesh(new THREE.RingGeometry(0.98, 1, 160),
-      new THREE.MeshBasicMaterial({ color: 0xbfe9ff, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
-    ring.userData.o = w / 3; world.add(ring); waves.push(ring);
+    var ring = new THREE.Mesh(new THREE.RingGeometry(0.985, 1, 180),
+      new THREE.MeshBasicMaterial({ color: 0xc9b8ff, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+    ring.rotation.x = Math.PI / 2; ring.userData.o = w / 3; world.add(ring); waves.push(ring);
   }
-
-  // 背景の星と、上から差す光の筋（深い海／宇宙の奥行き）
-  var SN = small ? 500 : 1200, sp = new Float32Array(SN * 3);
-  for (var k = 0; k < SN; k++) { sp[k * 3] = (Math.random() - .5) * 70; sp[k * 3 + 1] = (Math.random() - .5) * 40; sp[k * 3 + 2] = -Math.random() * 50 + 6; }
+  var SN = small ? 450 : 1000, sp = new Float32Array(SN * 3);
+  for (var k = 0; k < SN; k++) { sp[k * 3] = (rnd() - .5) * 70; sp[k * 3 + 1] = (rnd() - .5) * 40; sp[k * 3 + 2] = -rnd() * 50 + 4; }
   var sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-  var stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0x9fc8ff, size: 0.06, map: dot, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending }));
+  var stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xa9b8ff, size: 0.06, map: dot, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending }));
   scene.add(stars);
 
-  var M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), S = new THREE.Vector3(), P = new THREE.Vector3(), T = new THREE.Vector3();
-  var mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-  window.addEventListener('pointermove', function (e) { mouse.tx = (e.clientX / innerWidth - .5); mouse.ty = (e.clientY / innerHeight - .5); }, { passive: true });
-
+  /* ---------- 大きさ・位置 ---------- */
+  var viewH = 1;
   function resize() {
     var w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
-    renderer.setSize(w, h, false); camera.aspect = w / h;
-    camera.position.z = w < 760 ? 17 : 12;
-    world.position.x = w < 760 ? 0 : 2.6;   // PC は文字が左なので、球を右へ
-    world.position.y = w < 760 ? 1.6 : 0;
+    renderer.setSize(w, h, false); camera.aspect = w / h; viewH = h;
+    camera.position.z = w < 760 ? 16 : 12;
+    world.position.x = w < 760 ? 0 : 2.7;     // PC は文字が左なので、球を右へ
+    world.position.y = w < 760 ? 1.7 : 0;
     camera.updateProjectionMatrix();
+    if (reduce) draw(0);
   }
-  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
-  window.addEventListener('resize', resize); resize();
 
-  var clock = new THREE.Clock(), raf = 0, on = false;
-  function frame() {
-    raf = requestAnimationFrame(frame);
-    var t = clock.getElapsedTime();
-    var p = reduce ? 0.68 : progress();              // 0〜1
-    var s = p * 5;                                     // 0〜5
+  var M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3(), O = new THREE.Vector3();
+  var V = new THREE.Vector3(), Cc = new THREE.Vector3(), Lv = new THREE.Vector3(), E = new THREE.Euler();
+  var mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  if (!reduce) window.addEventListener('pointermove', function (e) { mouse.tx = e.clientX / innerWidth - .5; mouse.ty = e.clientY / innerHeight - .5; }, { passive: true });
+
+  function draw(t) {
+    var p = reduce ? 0.68 : progress();
+    var s = p * 5;
     if (!reduce) setStage(Math.min(4, Math.floor(s * 0.999)));
     if (meter) meter.style.transform = 'scaleX(' + Math.max(0.04, p).toFixed(3) + ')';
 
-    // 段階ごとの重み
-    var gather = ease((s - 0.6) / 0.9);    // ばらばら → 帯
-    var shell = ease((s - 2.55) / 0.9);    // 帯 → 殻
-    var burst = ease((s - 4.05) / 0.85);   // 殻 → 広がる
-    var axisOn = ease((s - 1.8) / 0.7);
-    var grow = 0.16 + ease(s / 4.2) * 1.15 + burst * 0.35;   // 学ぶほど大きくなる
+    var gather = ease((s - 0.55) / 0.9);     // 漂う → 横の軌道
+    var axisOn = ease((s - 1.7) / 0.8);      // 縦の軸
+    var shell = ease((s - 2.6) / 0.9);       // 横の軌道 → 球をつつむ殻
+    var burst = ease((s - 4.0) / 0.9);       // 殻 → 外へ広がる
+    var R = 0.42 + ease(s / 4.0) * 0.62 + burst * 0.12;      // 学ぶほど大きくなる
+    var bright = 0.45 + ease(s / 4.0) * 0.45 + burst * 0.1;
 
-    for (var i = 0; i < N; i++) {
-      P.copy(A[i]).lerp(B[i], gather);
-      T.copy(C[i]); P.lerp(T, shell);
-      P.lerp(D[i], burst);
-      var orbit = t * (0.12 + gather * 0.25 - shell * 0.2);
-      var c = Math.cos(orbit), sn = Math.sin(orbit), x = P.x * c - P.z * sn, z = P.x * sn + P.z * c; P.x = x; P.z = z;
-      P.y += Math.sin(t * 0.7 + i) * 0.08 * (1 - shell);
-      E.set(t * spin[i].x, t * spin[i].y, t * spin[i].z); Q.setFromEuler(E);
-      var sc = scl[i] * (1 - burst * 0.5); S.set(sc, sc, sc);
-      M.compose(P, Q, S); shards.setMatrixAt(i, M);
+    // 視点の動き（ゆっくり）
+    mouse.x += (mouse.tx - mouse.x) * 0.04; mouse.y += (mouse.ty - mouse.y) * 0.04;
+    world.rotation.set(0.2 + mouse.y * 0.12, mouse.x * 0.3 + Math.sin(t * 0.1) * 0.08, 0);
+    world.updateMatrixWorld(); camera.updateMatrixWorld();
+
+    // 光の球
+    core.scale.setScalar(R * (1 + Math.sin(t * 1.3) * 0.012));
+    nebula.rotation.y = t * 0.06; nebula.rotation.x = Math.sin(t * 0.05) * 0.2;
+    nbMat.uniforms.uT.value = t; nbMat.uniforms.uB.value = bright * 0.78;
+    nbMat.uniforms.uS.value = R * DPR * (viewH / 900) * 9;
+    gases.forEach(function (g, i) { g.material.rotation = g.userData.r + t * (0.03 + i * 0.012) * (i % 2 ? -1 : 1); g.material.opacity = 0.2 + bright * 0.26; });
+    heart.material.opacity = 0.2 + bright * 0.25;
+    halo.material.opacity = 0.12 + bright * 0.16 + burst * 0.08;
+    Lv.copy(LD).transformDirection(world.matrixWorld).transformDirection(camera.matrixWorldInverse);
+    glassMat.uniforms.uL.value.copy(Lv); glassMat.uniforms.uB.value = 0.6 + bright * 0.5;
+    orbLight.intensity = 0.8 + bright * 2.6; orbLight.distance = 5 + R * 7;
+    beamMat.uniforms.uA.value = 0.09 + bright * 0.12;
+
+    // 縦の光の軸
+    var L = R * 2 + 9 + burst * 5;
+    axis.position.set(world.position.x, world.position.y, 0);
+    axis.scale.set(1, L, 1);
+    axisMat.uniforms.uOn.value = axisOn; axisMat.uniforms.uT.value = t;
+
+    // 球の中心（カメラから見た位置）と見かけの大きさ：裏に回ったかけらを暗くするのに使う
+    Cc.set(0, 0, 0).applyMatrix4(world.matrixWorld).applyMatrix4(camera.matrixWorldInverse);
+    var cLen = Cc.length(), angR = Math.asin(Math.min(0.99, R / cLen));
+
+    for (var i = 0; i < shards.length; i++) {
+      var d = shards[i];
+      var th = d.th + t * d.w * (1 + gather * 0.5);
+      var ph = mix(d.phB, d.phS, shell);
+      var r = mix(R * 1.9 + 0.5 + d.rB * 0.9, R * 1.72 + 0.45 + d.rS * 0.35, shell);
+      r *= 1 + burst * (1.1 + d.rD * 1.4);
+      ph = mix(ph, ph + (d.rD - 0.5) * 0.6, burst);
+      O.set(r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th));
+      P.copy(d.A); P.x += Math.sin(t * 0.21 + i) * 0.35; P.y += Math.cos(t * 0.17 + i * 1.3) * 0.25;
+      P.lerp(O, gather);
+      E.set(d.rot.x + t * d.spin.x, d.rot.y + t * d.spin.y, d.rot.z + t * d.spin.z); Q.setFromEuler(E);
+      var sc = d.size * (1 - burst * 0.35); S.set(sc, sc, sc);
+      M.compose(P, Q, S); d.mesh.setMatrixAt(d.idx, M);
+
+      // ガラスの球の裏側に回ったら暗く（ガラス越しに見える）
+      V.copy(P).applyMatrix4(world.matrixWorld).applyMatrix4(camera.matrixWorldInverse);
+      var dim = 1;
+      if (V.z < Cc.z) {
+        var ang = V.angleTo(Cc);
+        dim = mix(0.16, 1, ease((ang - angR * 0.82) / (angR * 0.22)));
+      }
+      d.mesh.setColorAt(d.idx, col.copy(d.base).multiplyScalar(dim));
     }
-    shards.instanceMatrix.needsUpdate = true;
-    mat.opacity = 0.95 - burst * 0.55;
-
-    core.scale.setScalar(grow * (1 + Math.sin(t * 1.8) * 0.03));
-    coreMesh.material.uniforms.uP.value = clamp(s / 4, 0, 1); coreMesh.material.uniforms.uT.value = t;
-    coreGlow.material.opacity = 0.25 + clamp(s / 4, 0, 1) * 0.55 + burst * 0.2;
-    coreHot.material.opacity = 0.55 + axisOn * 0.35;
-    keyL.intensity = 1.2 + s * 0.7;
-
-    var L = axisOn * (9 + burst * 8);
-    axis.scale.set(1, Math.max(0.001, L), 1); axisGlow.scale.set(1 + burst, Math.max(0.001, L), 1 + burst);
-    axisMat.opacity = axisOn * 0.95; axisGlow.material.opacity = axisOn * 0.16;
-
-    belt.material.opacity = gather * (1 - shell) * 0.55;
-    belt.rotation.z = t * 0.2;
+    meshes.forEach(function (im) { im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; });
 
     waves.forEach(function (rg) {
-      var u = (t * 0.28 + rg.userData.o) % 1;
-      rg.scale.setScalar(2.4 + u * 11); rg.material.opacity = burst * (1 - u) * 0.6;
-      rg.rotation.x = Math.PI / 2 - 0.35;
+      var u = (t * 0.22 + rg.userData.o) % 1;
+      rg.scale.setScalar(R * 1.8 + u * 6.5); rg.material.opacity = burst * (1 - u) * 0.5;
     });
-
-    stars.rotation.y = t * 0.01;
-    mouse.x += (mouse.tx - mouse.x) * 0.04; mouse.y += (mouse.ty - mouse.y) * 0.04;
-    world.rotation.y = mouse.x * 0.5 + Math.sin(t * 0.15) * 0.15;
-    world.rotation.x = mouse.y * 0.25 + 0.12 - shell * 0.08;
+    stars.rotation.y = t * 0.008;
     renderer.render(scene, camera);
   }
+
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  window.addEventListener('resize', resize); resize();
+
+  if (reduce) { draw(0); return; }        // 動きを減らす設定：1枚の絵として表示
+  var clock = new THREE.Clock(), raf = 0, on = false;
+  function frame() { raf = requestAnimationFrame(frame); draw(clock.getElapsedTime()); }
   function start() { if (!on) { on = true; clock.start(); frame(); } }
   function stop() { on = false; cancelAnimationFrame(raf); }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }, { rootMargin: '100px' }).observe(box);

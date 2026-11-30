@@ -121,7 +121,25 @@
       var cover = clamp((cur.bottom - next.top) / cur.height, 0, 1);
       cards[k].style.transform = cover > 0 ? 'scale(' + (1 - cover * 0.06).toFixed(3) + ')' : '';
       cards[k].style.filter = cover > 0 ? 'brightness(' + (1 - cover * 0.25).toFixed(3) + ')' : '';
+      // うしろに回ったカードの曲線の文字は、前のカードの曲線のすき間から見えないように消す
+      var arc = cards[k].querySelector('.eqx-card__arc'); if (arc) arc.style.opacity = clamp(1 - cover * 4, 0, 1).toFixed(2);
     }
+  }
+
+  /* ---------- RIPPLE の流れる言葉：マウスを当てると、なめらかにゆっくりになる ----------
+     CSS で速さ（animation-duration）を切り替えると位置が飛ぶため、再生の速さだけを少しずつ変える */
+  var mq = document.querySelector('.eqx-marquee'), mqTrack = mq && mq.querySelector('.eqx-marquee__track');
+  if (mq && mqTrack && !reduce && mqTrack.getAnimations) {
+    var mqRate = 1, mqTarget = 1, mqRaf = 0;
+    var mqStep = function () {
+      mqRate += (mqTarget - mqRate) * 0.08;
+      if (Math.abs(mqTarget - mqRate) < 0.005) mqRate = mqTarget;
+      mqTrack.getAnimations().forEach(function (a) { a.playbackRate = mqRate; });
+      mqRaf = mqRate === mqTarget ? 0 : requestAnimationFrame(mqStep);
+    };
+    var mqTo = function (v) { mqTarget = v; if (!mqRaf) mqRaf = requestAnimationFrame(mqStep); };
+    mq.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') mqTo(0.35); });
+    mq.addEventListener('pointerleave', function () { mqTo(1); });
   }
 
   /* ---------- まとめてスクロールごとに更新 ---------- */
