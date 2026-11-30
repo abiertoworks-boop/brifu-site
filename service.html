@@ -15,6 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/sub.css">
+<link rel="stylesheet" href="css/service.css">
 </head>
 <body>
 
@@ -62,270 +63,236 @@
   </div>
 </div>
 
-<main class="sp-body">
-<section class="subhero subhero--photo" id="top">
-  <div class="subhero__photo" style="background-image:url('images/brain-space.jpg')"></div>
-  <div class="container">
+<main class="sp-body svx">
+<!-- ===================== HERO：画面いっぱいの写真と大きな見出し ===================== -->
+<section class="svx-hero" id="top">
+  <div class="svx-hero__bg" aria-hidden="true"><img src="images/brain-space.jpg" alt="" width="1500" height="1018" decoding="async"></div>
+  <div class="container svx-hero__in">
     <div class="breadcrumb"><a href="index.html">TOP</a><span>/</span><span aria-current="page">SERVICE</span></div>
-    <div class="eyebrow">SERVICE — EQ PLATFORM</div>
-    <h1 class="h-display split-group">
-    <span class="split-line"><span>目的に応じて選ぶ、</span></span>
-    <span class="split-line"><span>4つの領域。</span></span>
+    <p class="svx-kicker">SERVICE — EQ PLATFORM</p>
+    <h1 class="svx-hero__title split-group">
+      <span class="split-line"><span>目的に応じて選ぶ、</span></span>
+      <span class="split-line"><span>4つの領域。</span></span>
     </h1>
-    <p class="lead" data-reveal style="margin-top:30px">EQ Platformは、EQの知識・活用法・育成法を学ぶこと、自分自身のEQを高めること、EQプロを育成すること、ビジネスに活かすことをつなぐ、Brifuの教育体系です。基盤に「EQ認識理論」と「EQ人材育成法」を置いています。</p>
+    <p class="svx-hero__lead" data-reveal>EQ Platformは、EQの知識・活用法・育成法を学ぶこと、自分自身のEQを高めること、EQプロを育成すること、ビジネスに活かすことをつなぐ、Brifuの教育体系です。基盤に「EQ認識理論」と「EQ人材育成法」を置いています。</p>
   </div>
+  <a class="svx-hero__scroll" href="#overview"><span>SCROLL</span></a>
 </section>
 
-
-
-<section class="section s-sec" id="overview" aria-labelledby="overview-title">
+<!-- ===================== OVERVIEW：4つの領域を、写真が広がるパネルで ===================== -->
+<section class="svx-sec svx-overview" id="overview" aria-labelledby="overview-title">
   <div class="container">
-    <div class="sec-head sec-head--center" data-reveal>
-      <p class="eyebrow">OVERVIEW</p>
-      <h2 class="sec-title" id="overview-title">EQ Platformの全体像</h2>
+    <div class="svx-head">
+      <p class="svx-kicker">OVERVIEW</p>
+      <h2 class="svx-h2 tr" id="overview-title"><span class="tr-line"><span>EQ Platformの全体像</span></span></h2>
     </div>
-
-    <div class="pmap" data-reveal>
-      <div class="pmap__gate">
-        <p class="pmap__gate-ttl">EQ Gate</p>
-        <p class="pmap__gate-sub">フロントサイト</p>
-        <p>EQとの出会いから、目的に合う学び・サービスへご案内します。</p>
-        <a href="https://abiertoworks-boop.github.io/EQ2/" target="_blank" rel="noopener">EQ Gateを見る<span aria-hidden="true"> ↗</span></a>
-        <p class="pmap__gate-note">EQ Platformの<br>内部領域には含みません</p>
-      </div>
-      <div class="pmap__arrow" aria-hidden="true"></div>
-      <div class="pmap__body">
-        <p class="pmap__label">EQ Platform の4領域</p>
-        <ul class="pmap__areas">
-          <li>
-            <a class="pmap-area area--academy" href="#academy">
-              <span class="pmap-area__head"><span class="area-num">1</span><span class="pmap-area__name">EQ Academy</span></span>
-              <span class="pmap-area__body">
-                <span class="pmap-area__catch">EQの知識・活用法・育成法を学ぶ</span>
-                <span class="sdot-list" role="list">
-                  <span role="listitem" class="sdot">EQ知識実践スキルコース：EQ活用スキル講座／EQ育成スキル講座</span>
-                  <span role="listitem" class="sdot">EQ認定事業：ナビゲーター認定／インストラクター認定／コーチ認定</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a class="pmap-area area--humanity" href="#humanity">
-              <span class="pmap-area__head"><span class="area-num">2</span><span class="pmap-area__name">EQ Humanity</span></span>
-              <span class="pmap-area__body">
-                <span class="pmap-area__catch">自身の成長を土台に、EQプロを目指す</span>
-                <span class="sdot-list" role="list">
-                  <span role="listitem" class="sdot">EQプロ育成コース</span>
-                  <span role="listitem" class="sdot">対象：EIA STEP2まで進んだ方</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a class="pmap-area area--eqtm" href="#eqtm">
-              <span class="pmap-area__head"><span class="area-num">3</span><span class="pmap-area__name">EQTM</span></span>
-              <span class="pmap-area__body">
-                <span class="pmap-area__catch">学びと実践で、自分自身のEQを高める</span>
-                <span class="sdot-list" role="list">
-                  <span role="listitem" class="sdot">学ぶ：EQ Skills〈横成長〉／EIA〈縦成長〉</span>
-                  <span role="listitem" class="sdot">実践する：EQ Growth</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a class="pmap-area area--nexus" href="#nexus">
-              <span class="pmap-area__head"><span class="area-num">4</span><span class="pmap-area__name">EQ Business Nexus</span></span>
-              <span class="pmap-area__body">
-                <span class="pmap-area__catch">事業・組織に合わせた個別コンサルティング</span>
-                <span class="sdot-list" role="list">
-                  <span role="listitem" class="sdot">事業・商品設計／組織・理念教育／No.2・右腕人材育成 ほか</span>
-                  <span role="listitem" class="sdot">設計から実行・改善まで伴走</span>
-                </span>
-              </span>
-            </a>
-          </li>
-        </ul>
-      </div>
-      <div class="pmap__base"><strong>基盤：EQ認識理論・EQ人材育成法</strong><span>株式会社Brifu</span></div>
+    <div class="svx-gate" data-reveal>
+      <p class="svx-gate__k">ENTRANCE</p>
+      <p class="svx-gate__name">EQ Gate<small>フロントサイト</small></p>
+      <p class="svx-gate__t">EQとの出会いから、目的に合う学び・サービスへご案内します。<span>（EQ Platformの内部領域には含みません）</span></p>
+      <a class="svx-link" href="https://abiertoworks-boop.github.io/EQ2/" target="_blank" rel="noopener">EQ Gateを見る<span aria-hidden="true">↗</span></a>
     </div>
-    <p class="s-note center">※ 4領域の番号は分類を示すもので、受講の順序ではありません。</p>
+  </div>
+  <ul class="svx-panels" aria-label="EQ Platform の4領域">
+    <li class="svx-panel area--academy"><a href="#academy">
+      <img src="images/entry-academy.jpg" alt="" width="1600" height="1067" loading="lazy" decoding="async">
+      <span class="svx-panel__no">01</span>
+      <span class="svx-panel__body">
+        <span class="svx-panel__name">EQ Academy</span>
+        <span class="svx-panel__catch">EQの知識・活用法・育成法を学ぶ</span>
+        <span class="svx-panel__more">
+          <span>EQ知識実践スキルコース：EQ活用スキル講座／EQ育成スキル講座</span>
+          <span>EQ認定事業：ナビゲーター認定／インストラクター認定／コーチ認定</span>
+        </span>
+      </span></a></li>
+    <li class="svx-panel area--humanity"><a href="#humanity">
+      <img src="images/entry-humanity.jpg" alt="" width="1600" height="1017" loading="lazy" decoding="async">
+      <span class="svx-panel__no">02</span>
+      <span class="svx-panel__body">
+        <span class="svx-panel__name">EQ Humanity</span>
+        <span class="svx-panel__catch">自身の成長を土台に、EQプロを目指す</span>
+        <span class="svx-panel__more"><span>EQプロ育成コース</span><span>対象：EIA STEP2まで進んだ方</span></span>
+      </span></a></li>
+    <li class="svx-panel area--eqtm"><a href="#eqtm">
+      <img src="images/entry-eqtm.jpg" alt="" width="1600" height="1067" loading="lazy" decoding="async">
+      <span class="svx-panel__no">03</span>
+      <span class="svx-panel__body">
+        <span class="svx-panel__name">EQTM</span>
+        <span class="svx-panel__catch">学びと実践で、自分自身のEQを高める</span>
+        <span class="svx-panel__more"><span>学ぶ：EQ Skills〈横成長〉／EIA〈縦成長〉</span><span>実践する：EQ Growth</span></span>
+      </span></a></li>
+    <li class="svx-panel area--nexus"><a href="#nexus">
+      <img src="images/entry-nexus.jpg" alt="" width="1600" height="1068" loading="lazy" decoding="async">
+      <span class="svx-panel__no">04</span>
+      <span class="svx-panel__body">
+        <span class="svx-panel__name">EQ Business Nexus</span>
+        <span class="svx-panel__catch">事業・組織に合わせた個別コンサルティング</span>
+        <span class="svx-panel__more"><span>事業・商品設計／組織・理念教育／No.2・右腕人材育成 ほか</span><span>設計から実行・改善まで伴走</span></span>
+      </span></a></li>
+  </ul>
+  <div class="container">
+    <p class="svx-base" data-reveal><small>FOUNDATION</small>基盤：<b>EQ認識理論</b>・<b>EQ人材育成法</b><span>株式会社Brifu</span></p>
+    <p class="svx-note">※ 4領域の番号は分類を示すもので、受講の順序ではありません。</p>
   </div>
 </section>
 
-<section class="section s-sec section--mist" id="guide" aria-labelledby="guide-title">
-  <div class="container container--narrow">
-    <div class="sec-head sec-head--center" data-reveal>
-      <p class="eyebrow">FIND YOUR PATH</p>
-      <h2 class="sec-title" id="guide-title">目的から選ぶ</h2>
-      <p class="sec-lead">どの領域から始めても構いません。いまの目的に近いものをお選びください。</p>
+<!-- ===================== FIND YOUR PATH：大きな文字のリスト。マウスを当てると、行き先の写真が浮かぶ ===================== -->
+<section class="svx-sec svx-path" id="guide" aria-labelledby="guide-title">
+  <div class="container">
+    <div class="svx-head">
+      <p class="svx-kicker">FIND YOUR PATH</p>
+      <h2 class="svx-h2 tr" id="guide-title"><span class="tr-line"><span>目的から選ぶ</span></span></h2>
+      <p class="svx-lead" data-reveal>どの領域から始めても構いません。いまの目的に近いものをお選びください。</p>
     </div>
-    <ul class="guide-list" data-reveal>
-      <li class="guide-row area--academy">
-        <p class="guide-row__want">EQを仕事や教育に取り入れたい<small>コンサルタント・講師、人材育成担当者、教育に携わる方など</small></p>
-        <span class="guide-row__arrow" aria-hidden="true">→</span>
-        <a class="guide-row__to" href="#academy"><span class="area-num">1</span>EQ Academy</a>
-      </li>
-      <li class="guide-row area--eqtm">
-        <p class="guide-row__want">自分自身のEQを高めたい<small>学びと実践を通じて、自分の感情・認識・行動を育てたい方</small></p>
-        <span class="guide-row__arrow" aria-hidden="true">→</span>
-        <a class="guide-row__to" href="#eqtm"><span class="area-num">3</span>EQTM</a>
-      </li>
-      <li class="guide-row area--humanity">
-        <p class="guide-row__want">EQのプロとして、人の成長を支えたい<small>EIA STEP2まで進んだ方</small></p>
-        <span class="guide-row__arrow" aria-hidden="true">→</span>
-        <a class="guide-row__to" href="#humanity"><span class="area-num">2</span>EQ Humanity</a>
-      </li>
-      <li class="guide-row area--nexus">
-        <p class="guide-row__want">事業・組織の課題を解決したい<small>経営者・事業責任者・人事責任者・次世代リーダーの方</small></p>
-        <span class="guide-row__arrow" aria-hidden="true">→</span>
-        <a class="guide-row__to" href="#nexus"><span class="area-num">4</span>EQ Business Nexus</a>
-      </li>
+    <ul class="svx-paths" data-hoverimg>
+      <li class="area--academy" data-reveal><a href="#academy" data-img="images/entry-academy.jpg">
+        <span class="svx-paths__want">EQを仕事や教育に取り入れたい<small>コンサルタント・講師、人材育成担当者、教育に携わる方など</small></span>
+        <span class="svx-paths__to"><i aria-hidden="true">→</i>EQ Academy</span></a></li>
+      <li class="area--eqtm" data-reveal><a href="#eqtm" data-img="images/entry-eqtm.jpg">
+        <span class="svx-paths__want">自分自身のEQを高めたい<small>学びと実践を通じて、自分の感情・認識・行動を育てたい方</small></span>
+        <span class="svx-paths__to"><i aria-hidden="true">→</i>EQTM</span></a></li>
+      <li class="area--humanity" data-reveal><a href="#humanity" data-img="images/entry-humanity.jpg">
+        <span class="svx-paths__want">EQのプロとして、人の成長を支えたい<small>EIA STEP2まで進んだ方</small></span>
+        <span class="svx-paths__to"><i aria-hidden="true">→</i>EQ Humanity</span></a></li>
+      <li class="area--nexus" data-reveal><a href="#nexus" data-img="images/entry-nexus.jpg">
+        <span class="svx-paths__want">事業・組織の課題を解決したい<small>経営者・事業責任者・人事責任者・次世代リーダーの方</small></span>
+        <span class="svx-paths__to"><i aria-hidden="true">→</i>EQ Business Nexus</span></a></li>
     </ul>
   </div>
+  <figure class="svx-float" aria-hidden="true"><img alt=""></figure>
 </section>
 
-<section class="section s-sec area-detail area--academy" id="academy" aria-labelledby="academy-title">
-  <div class="container">
-    <div data-reveal>
-      <div class="area-detail__head"><span class="area-num">1</span><p class="area-detail__name">EQ Academy</p></div>
-      <h2 class="sec-title" id="academy-title">EQの知識・活用法・育成法を学ぶ</h2>
-      <div class="area-detail__bar"></div>
-      <p class="area-detail__lead">コンサルタント・講師、企業の人材育成担当者、組織・チーム育成や子どもの教育に携わる方などが、EQを仕事や教育に取り入れるための領域です。知識・手法を学ぶ「EQ知識実践スキルコース」と、一定の基準で実践・提供するための「EQ認定事業」で構成しています。</p>
-    </div>
-    <div class="area-detail__grid">
-      <div class="box" data-reveal>
-        <h3 class="box__ttl">EQ知識実践スキルコース</h3>
-        <ul class="box__items">
-          <li><strong>EQ活用スキル講座</strong><p>EQの知識や手法を、自分の仕事・対話・教育などに活かすことを学びます。</p></li>
-          <li><strong>EQ育成スキル講座</strong><p>他者のEQを高める方法、教え方、コーチングのノウハウを学びます。横成長の手法だけでなく、縦成長＝EIAの育成法も扱います。</p></li>
-        </ul>
+<!-- ===================== 4つの領域：写真と本文の章 ===================== -->
+<section class="svx-sec svx-area area--academy" id="academy" aria-labelledby="academy-title">
+  <div class="container svx-area__grid">
+    <figure class="svx-area__photo" data-reveal="scale"><img src="images/entry-academy.jpg" alt="" width="1600" height="1067" loading="lazy" decoding="async"></figure>
+    <div class="svx-area__text">
+      <p class="svx-area__no">01</p>
+      <p class="svx-area__name">EQ Academy</p>
+      <h2 class="svx-h2 tr" id="academy-title"><span class="tr-line"><span>EQの知識・活用法・</span></span><span class="tr-line"><span>育成法を学ぶ</span></span></h2>
+      <p class="svx-area__lead" data-reveal>コンサルタント・講師、企業の人材育成担当者、組織・チーム育成や子どもの教育に携わる方などが、EQを仕事や教育に取り入れるための領域です。知識・手法を学ぶ「EQ知識実践スキルコース」と、一定の基準で実践・提供するための「EQ認定事業」で構成しています。</p>
+      <div class="svx-cols">
+        <div data-reveal>
+          <h3 class="svx-h3">EQ知識実践スキルコース</h3>
+          <dl class="svx-items">
+            <dt>EQ活用スキル講座</dt><dd>EQの知識や手法を、自分の仕事・対話・教育などに活かすことを学びます。</dd>
+            <dt>EQ育成スキル講座</dt><dd>他者のEQを高める方法、教え方、コーチングのノウハウを学びます。横成長の手法だけでなく、縦成長＝EIAの育成法も扱います。</dd>
+          </dl>
+        </div>
+        <div data-reveal data-delay=".1">
+          <h3 class="svx-h3">EQ認定事業</h3>
+          <p class="svx-p">EQの知識・手法・育成法を、一定の基準で実践・提供するための認定です。</p>
+          <ul class="svx-tags"><li>ナビゲーター認定</li><li>インストラクター認定</li><li>コーチ認定</li></ul>
+        </div>
       </div>
-      <div class="box" data-reveal data-delay=".1">
-        <h3 class="box__ttl">EQ認定事業</h3>
-        <p class="box__desc">EQの知識・手法・育成法を、一定の基準で実践・提供するための認定です。</p>
-        <ul class="tag-list">
-          <li>ナビゲーター認定</li>
-          <li>インストラクター認定</li>
-          <li>コーチ認定</li>
-        </ul>
+      <div class="svx-notes" data-reveal>
+        <h3 class="svx-h3">受講にあたって</h3>
+        <ol>
+          <li>EQの数値は、受講・認定の条件に含まれません。</li>
+          <li>育成法を学ぶことと、ご自身のEQを高めることは、学ぶ目的が異なります。EQ Academyでは、現場で方法を必要としている方に先に学ぶ機会をお届けし、実践を通じてご自身の成長の必要性にも気づける道を開いています。</li>
+          <li>「方法だけでは難しい」「自分の関わり方も見直したい」と感じた方、さらに成長したい方は、ご希望に応じてEQTMへ進むことができます。EQTMへの移行は必須ではありません。</li>
+        </ol>
       </div>
-    </div>
-    <div class="point" data-reveal>
-      <h3>受講にあたって</h3>
-      <ul>
-        <li>EQの数値は、受講・認定の条件に含まれません。</li>
-        <li>育成法を学ぶことと、ご自身のEQを高めることは、学ぶ目的が異なります。EQ Academyでは、現場で方法を必要としている方に先に学ぶ機会をお届けし、実践を通じてご自身の成長の必要性にも気づける道を開いています。</li>
-        <li>「方法だけでは難しい」「自分の関わり方も見直したい」と感じた方、さらに成長したい方は、ご希望に応じてEQTMへ進むことができます。EQTMへの移行は必須ではありません。</li>
-      </ul>
-    </div>
-    <div class="btn-row">
-      <a class="btn btn--ghost" href="contact.html?topic=academy">EQ Academyについて問い合わせる<span class="arr" aria-hidden="true">→</span></a>
+      <div class="svx-actions"><a class="svx-btn" href="contact.html?topic=academy">EQ Academyについて問い合わせる<span aria-hidden="true">→</span></a></div>
     </div>
   </div>
 </section>
 
-<section class="section s-sec section--mist area-detail area--humanity" id="humanity" aria-labelledby="humanity-title">
-  <div class="container">
-    <div data-reveal>
-      <div class="area-detail__head"><span class="area-num">2</span><p class="area-detail__name">EQ Humanity</p></div>
-      <h2 class="sec-title" id="humanity-title">自身の成長を土台に、EQプロを目指す</h2>
-      <div class="area-detail__bar"></div>
-      <p class="area-detail__lead">EQ Humanityは、EQプロ育成コースです。EIA STEP2まで進んだ方を対象に、ご自身の成長を土台として、他者の成長を支えるEQプロを育成します。</p>
-    </div>
-    <dl class="spec" data-reveal>
-      <div><dt>コース</dt><dd>EQプロ育成コース</dd></div>
-      <div><dt>対象</dt><dd>EIA STEP2まで進んだ方</dd></div>
-      <div><dt>目指す姿</dt><dd>EIAの先の成長と、他者の成長を支えるプロとしての力</dd></div>
-      <div><dt>認定</dt><dd>トレーナー認定は、このEQプロ育成コースに含まれます。</dd></div>
-    </dl>
-    <p class="s-note">受講条件などの詳細は、お問い合わせください。</p>
-    <div class="btn-row">
-      <a class="btn btn--ghost" href="contact.html?topic=humanity">EQ Humanityについて問い合わせる<span class="arr" aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="section s-sec area-detail area--eqtm" id="eqtm" aria-labelledby="eqtm-title">
-  <div class="container">
-    <div data-reveal>
-      <div class="area-detail__head"><span class="area-num">3</span><p class="area-detail__name">EQTM</p></div>
-      <h2 class="sec-title" id="eqtm-title">学びと実践で、自分自身のEQを高める</h2>
-      <div class="area-detail__bar"></div>
-      <p class="area-detail__lead">EQを高めたい方、Brifuの理念にコミットした方が、EQ Skillsで横成長、EIAで縦成長を学び、EQ Growthで実践する領域です。学んだことを実践し、気づきを次の学びに戻す——この循環で、自分自身のEQを高めていきます。</p>
-    </div>
-    <div class="area-detail__grid">
-      <div class="box" data-reveal>
-        <h3 class="box__ttl">学ぶ</h3>
-        <ul class="box__items">
-          <li><strong>EQ Skills〈横成長〉</strong><p>感情リテラシー、コミュニケーション、自己理解・他者理解など、EQの基礎となる知識とスキルを身につけます。</p></li>
-          <li><strong>EIA〈縦成長〉</strong><p>自分の認識を自覚し、更新していく継続成長プログラムです。</p></li>
-        </ul>
-      </div>
-      <div class="box" data-reveal data-delay=".1">
-        <h3 class="box__ttl">実践する：EQ Growth</h3>
-        <p class="box__desc">学んだことを日常・仕事・組織の中で実践し、振り返りを通じて次の学びにつなげます。</p>
-        <ul class="tag-list">
-          <li>理念実践プログラムコース</li>
-          <li>自己能力実践プログラムコース</li>
-        </ul>
-      </div>
-    </div>
-    <p class="loop" data-reveal aria-label="学ぶと実践するを循環させる"><span>学ぶ</span><i aria-hidden="true">⇄</i><span>実践する</span></p>
-    <div class="btn-row">
-      <a class="btn" href="https://eqtm.jimdofree.com/course/" target="_blank" rel="noopener">EQTM 講座案内<span aria-hidden="true">↗</span></a>
-      <a class="btn btn--ghost" href="https://eia-gate-qbwot3x.gamma.site" target="_blank" rel="noopener">EIAについて<span aria-hidden="true">↗</span></a>
-      <a class="btn btn--ghost" href="contact.html?topic=eqtm">EQTMについて問い合わせる<span class="arr" aria-hidden="true">→</span></a>
+<section class="svx-sec svx-area svx-area--rev area--humanity" id="humanity" aria-labelledby="humanity-title">
+  <div class="container svx-area__grid">
+    <figure class="svx-area__photo" data-reveal="scale"><img src="images/entry-humanity.jpg" alt="" width="1600" height="1017" loading="lazy" decoding="async"></figure>
+    <div class="svx-area__text">
+      <p class="svx-area__no">02</p>
+      <p class="svx-area__name">EQ Humanity</p>
+      <h2 class="svx-h2 tr" id="humanity-title"><span class="tr-line"><span>自身の成長を土台に、</span></span><span class="tr-line"><span>EQプロを目指す</span></span></h2>
+      <p class="svx-area__lead" data-reveal>EQ Humanityは、EQプロ育成コースです。EIA STEP2まで進んだ方を対象に、ご自身の成長を土台として、他者の成長を支えるEQプロを育成します。</p>
+      <dl class="svx-spec" data-reveal>
+        <div><dt>コース</dt><dd>EQプロ育成コース</dd></div>
+        <div><dt>対象</dt><dd>EIA STEP2まで進んだ方</dd></div>
+        <div><dt>目指す姿</dt><dd>EIAの先の成長と、他者の成長を支えるプロとしての力</dd></div>
+        <div><dt>認定</dt><dd>トレーナー認定は、このEQプロ育成コースに含まれます。</dd></div>
+      </dl>
+      <p class="svx-note">受講条件などの詳細は、お問い合わせください。</p>
+      <div class="svx-actions"><a class="svx-btn" href="contact.html?topic=humanity">EQ Humanityについて問い合わせる<span aria-hidden="true">→</span></a></div>
     </div>
   </div>
 </section>
 
-<section class="section s-sec section--mist area-detail area--nexus" id="nexus" aria-labelledby="nexus-title">
-  <div class="container">
-    <div data-reveal>
-      <div class="area-detail__head"><span class="area-num">4</span><p class="area-detail__name">EQ Business Nexus</p></div>
-      <h2 class="sec-title" id="nexus-title">事業・組織に合わせた個別コンサルティング</h2>
-      <div class="area-detail__bar"></div>
-      <p class="area-detail__lead">EQを活用して、経営・事業・組織づくり・人材育成の課題を整理し、実際に形になるまで個別に伴走します。No.2・右腕人材育成を中心に、事業・商品設計、フロント企画・導線設計、組織づくり・理念教育、協会・認定育成事業など、10の支援内容をご用意しています。</p>
-    </div>
-    <div class="btn-row">
-      <a class="btn btn--nexus" href="https://abiertoworks-boop.github.io/eq-business-nexus/" target="_blank" rel="noopener">EQ Business Nexusを詳しく見る<span class="arr" aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="section s-sec" id="paths" aria-labelledby="paths-title">
-  <div class="container">
-    <div class="sec-head sec-head--center" data-reveal>
-      <p class="eyebrow">CONNECTED GROWTH</p>
-      <h2 class="sec-title" id="paths-title">目的に応じてつながる、学びと成長</h2>
-      <p class="sec-lead">それぞれの領域は独立していますが、ご希望や成長に応じて次の学びへ進むことができます。</p>
-    </div>
-    <div class="path-grid">
-      <div class="path-card" data-reveal>
-        <p class="path-card__flow"><span class="path-card__from area--academy">EQ Academy</span><i aria-hidden="true">→</i><span class="path-card__to area--eqtm">EQTM</span></p>
-        <p class="path-card__sub">ご希望に応じて</p>
-        <p>育成法を学ぶなかで、自分自身のEQも高めたいと感じた方が、希望に応じて進みます。</p>
+<section class="svx-sec svx-area area--eqtm" id="eqtm" aria-labelledby="eqtm-title">
+  <div class="container svx-area__grid">
+    <figure class="svx-area__photo" data-reveal="scale"><img src="images/entry-eqtm.jpg" alt="" width="1600" height="1067" loading="lazy" decoding="async"></figure>
+    <div class="svx-area__text">
+      <p class="svx-area__no">03</p>
+      <p class="svx-area__name">EQTM</p>
+      <h2 class="svx-h2 tr" id="eqtm-title"><span class="tr-line"><span>学びと実践で、</span></span><span class="tr-line"><span>自分自身のEQを高める</span></span></h2>
+      <p class="svx-area__lead" data-reveal>EQを高めたい方、Brifuの理念にコミットした方が、EQ Skillsで横成長、EIAで縦成長を学び、EQ Growthで実践する領域です。学んだことを実践し、気づきを次の学びに戻す——この循環で、自分自身のEQを高めていきます。</p>
+      <div class="svx-cols">
+        <div data-reveal>
+          <h3 class="svx-h3">学ぶ</h3>
+          <dl class="svx-items">
+            <dt>EQ Skills〈横成長〉</dt><dd>感情リテラシー、コミュニケーション、自己理解・他者理解など、EQの基礎となる知識とスキルを身につけます。</dd>
+            <dt>EIA〈縦成長〉</dt><dd>自分の認識を自覚し、更新していく継続成長プログラムです。</dd>
+          </dl>
+        </div>
+        <div data-reveal data-delay=".1">
+          <h3 class="svx-h3">実践する：EQ Growth</h3>
+          <p class="svx-p">学んだことを日常・仕事・組織の中で実践し、振り返りを通じて次の学びにつなげます。</p>
+          <ul class="svx-tags"><li>理念実践プログラムコース</li><li>自己能力実践プログラムコース</li></ul>
+        </div>
       </div>
-      <div class="path-card" data-reveal data-delay=".1">
-        <p class="path-card__flow"><span class="path-card__from area--eqtm">EIA</span><i aria-hidden="true">→</i><span class="path-card__to area--humanity">EQ Humanity</span></p>
-        <p class="path-card__sub">EQプロ育成コース</p>
-        <p>EIA STEP2まで進んだ方が、他者の成長を支えるEQプロを目指してプロ育成へ進みます。</p>
-      </div>
-    </div>
-    <div class="band mt-l" data-reveal>
-      <div>
-        <h3>どこから始めればよいか迷ったら</h3>
-        <p>EQとの出会いの入口「EQ Gate」で、EQに触れ、自分を知るきっかけをつくれます。ご相談も受け付けています。</p>
-      </div>
-      <div class="btn-row" style="margin-top:0">
-        <a class="btn" href="https://abiertoworks-boop.github.io/EQ2/" target="_blank" rel="noopener">EQ Gateへ<span aria-hidden="true">↗</span></a>
-        <a class="btn btn--ghost" href="contact.html?type=academy">相談する</a>
+      <p class="svx-loop" data-reveal aria-label="学ぶと実践するを循環させる"><span>学ぶ</span><i aria-hidden="true"></i><span>実践する</span></p>
+      <div class="svx-actions">
+        <a class="svx-btn" href="https://eqtm.jimdofree.com/course/" target="_blank" rel="noopener">EQTM 講座案内<span aria-hidden="true">↗</span></a>
+        <a class="svx-link" href="https://eia-gate-qbwot3x.gamma.site" target="_blank" rel="noopener">EIAについて<span aria-hidden="true">↗</span></a>
+        <a class="svx-link" href="contact.html?topic=eqtm">EQTMについて問い合わせる<span aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
 </section>
 
+<section class="svx-sec svx-area svx-area--rev area--nexus" id="nexus" aria-labelledby="nexus-title">
+  <div class="container svx-area__grid">
+    <figure class="svx-area__photo" data-reveal="scale"><img src="images/entry-nexus.jpg" alt="" width="1600" height="1068" loading="lazy" decoding="async"></figure>
+    <div class="svx-area__text">
+      <p class="svx-area__no">04</p>
+      <p class="svx-area__name">EQ Business Nexus</p>
+      <h2 class="svx-h2 tr" id="nexus-title"><span class="tr-line"><span>事業・組織に合わせた</span></span><span class="tr-line"><span>個別コンサルティング</span></span></h2>
+      <p class="svx-area__lead" data-reveal>EQを活用して、経営・事業・組織づくり・人材育成の課題を整理し、実際に形になるまで個別に伴走します。No.2・右腕人材育成を中心に、事業・商品設計、フロント企画・導線設計、組織づくり・理念教育、協会・認定育成事業など、10の支援内容をご用意しています。</p>
+      <div class="svx-actions"><a class="svx-btn" href="https://abiertoworks-boop.github.io/eq-business-nexus/" target="_blank" rel="noopener">EQ Business Nexusを詳しく見る<span aria-hidden="true">↗</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONNECTED GROWTH：つながりを大きな文字と線で ===================== -->
+<section class="svx-sec svx-connect" id="paths" aria-labelledby="paths-title">
+  <div class="container">
+    <div class="svx-head">
+      <p class="svx-kicker">CONNECTED GROWTH</p>
+      <h2 class="svx-h2 tr" id="paths-title"><span class="tr-line"><span>目的に応じてつながる、</span></span><span class="tr-line"><span>学びと成長</span></span></h2>
+      <p class="svx-lead" data-reveal>それぞれの領域は独立していますが、ご希望や成長に応じて次の学びへ進むことができます。</p>
+    </div>
+    <div class="svx-flows">
+      <div class="svx-flow" data-reveal>
+        <p class="svx-flow__line"><span class="area--academy">EQ Academy</span><i aria-hidden="true"></i><span class="area--eqtm">EQTM</span></p>
+        <p class="svx-flow__sub">ご希望に応じて</p>
+        <p class="svx-p">育成法を学ぶなかで、自分自身のEQも高めたいと感じた方が、希望に応じて進みます。</p>
+      </div>
+      <div class="svx-flow" data-reveal data-delay=".1">
+        <p class="svx-flow__line"><span class="area--eqtm">EIA</span><i aria-hidden="true"></i><span class="area--humanity">EQ Humanity</span></p>
+        <p class="svx-flow__sub">EQプロ育成コース</p>
+        <p class="svx-p">EIA STEP2まで進んだ方が、他者の成長を支えるEQプロを目指してプロ育成へ進みます。</p>
+      </div>
+    </div>
+    <div class="svx-start" data-reveal>
+      <h3>どこから始めればよいか迷ったら</h3>
+      <p>EQとの出会いの入口「EQ Gate」で、EQに触れ、自分を知るきっかけをつくれます。ご相談も受け付けています。</p>
+      <div class="svx-actions">
+        <a class="svx-btn svx-btn--light" href="https://abiertoworks-boop.github.io/EQ2/" target="_blank" rel="noopener">EQ Gateへ<span aria-hidden="true">↗</span></a>
+        <a class="svx-link svx-link--light" href="contact.html?type=academy">相談する<span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- ===================== 08 CONTACT ===================== -->
 <section class="section contact-cta" id="contact">
   <div class="container contact-cta__grid">
@@ -403,5 +370,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script src="js/main.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/service.js"></script>
 </body>
 </html>
