@@ -27,3 +27,67 @@
   });
   list.addEventListener('pointerleave', function () { on = false; fig.classList.remove('is-on'); if (!raf) raf = requestAnimationFrame(loop); });
 })();
+
+/* =========================================================
+   全体像の4枚のパネル
+   ・フォルダ型の枠：浅い段のタブ、角はゆるい曲線。パネルの大きさが変わるたびに形を描き直す
+   ・選んだパネルを明るくする：マウスのある端末はマウスを当てたとき、スマホは画面の中央に来たとき
+   ========================================================= */
+(function () {
+  'use strict';
+  var links = [].slice.call(document.querySelectorAll('.svx-panel > a'));
+  if (!links.length) return;
+  var supportsPath = window.CSS && CSS.supports && CSS.supports('clip-path', 'path("M0 0L1 0L1 1Z")');
+
+  // 角をゆるく丸めた多角形の path をつくる
+  function rounded(pts, r) {
+    var d = '', n = pts.length;
+    for (var i = 0; i < n; i++) {
+      var p = pts[i], a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n];
+      var ra = Math.min(r, Math.hypot(a[0] - p[0], a[1] - p[1]) / 2), rb = Math.min(r, Math.hypot(b[0] - p[0], b[1] - p[1]) / 2);
+      var la = Math.hypot(a[0] - p[0], a[1] - p[1]) || 1, lb = Math.hypot(b[0] - p[0], b[1] - p[1]) || 1;
+      var p1 = [p[0] + (a[0] - p[0]) * ra / la, p[1] + (a[1] - p[1]) * ra / la];
+      var p2 = [p[0] + (b[0] - p[0]) * rb / lb, p[1] + (b[1] - p[1]) * rb / lb];
+      d += (i ? 'L' : 'M') + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + 'Q' + p[0] + ' ' + p[1] + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+    }
+    return d + 'Z';
+  }
+  function folder(a) {
+    var w = a.clientWidth, h = a.clientHeight; if (!w || !h) return;
+    var step = 20, tab = Math.min(w * 0.42, 150), slope = 22;        // 段は浅く
+    var pts = [[0, 0], [tab, 0], [tab + slope, step], [w, step], [w, h], [0, h]];
+    a.style.clipPath = 'path("' + rounded(pts, 16) + '")';
+  }
+  if (supportsPath) {
+    links.forEach(function (a) { a.classList.add('is-folder'); folder(a); });
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(function (es) { es.forEach(function (e) { folder(e.target); }); }); links.forEach(function (a) { ro.observe(a); }); }
+    else window.addEventListener('resize', function () { links.forEach(folder); });
+  }
+
+  // 選んだパネルを明るく
+  var panels = links.map(function (a) { return a.parentNode; });
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine) {
+    panels.forEach(function (li) {
+      li.addEventListener('pointerenter', function () { li.classList.add('is-active'); });
+      li.addEventListener('pointerleave', function () { li.classList.remove('is-active'); });
+      li.addEventListener('focusin', function () { li.classList.add('is-active'); });
+      li.addEventListener('focusout', function () { li.classList.remove('is-active'); });
+    });
+  } else {
+    // スマホ：画面の中央にいちばん近いパネルを1枚だけ明るく
+    var ticking = false;
+    var pick = function () {
+      ticking = false;
+      var mid = innerHeight / 2, best = null, bd = Infinity;
+      panels.forEach(function (li) {
+        var r = li.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        var d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < bd) { bd = d; best = li; }
+      });
+      panels.forEach(function (li) { li.classList.toggle('is-active', li === best && bd < innerHeight * 0.3); });
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(pick); } }, { passive: true });
+    pick();
+  }
+})();
