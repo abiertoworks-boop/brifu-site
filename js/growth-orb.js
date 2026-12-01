@@ -6,11 +6,11 @@
    01 学びのかけら … 不揃いなかけらが空間に漂う。中心の光はまだ小さい
    02 横成長       … かけらが光の球のまわりに集まり、横の軌道を回りはじめる
    03 縦成長       … 球を一本の光の軸が上下に貫く。球が育つ
-   04 統合         … かけらの軌道が球をつつむ殻になり、球のまわりを回り続ける
-   05 拡がり       … 軌道が外へ広がり、光の波がまわりへ伝わる
+   04 統合         … かけらが渦を巻きながら、すべて球の中心へ吸い込まれ、球が輝く
+   05 拡がり       … 吸い込まれたかけらが、光の粒になってまわりへ拡散していく
    光の当たり方：右上から差す光の筋と、球そのものの光が光源。
    かけらは光源を向いた面が明るく、裏の面は暗い。球の裏側に回ったかけらは、ガラス越しに暗く見える。
-   画面の外では止まる。「動きを減らす」設定では 04 の状態を1枚の絵として表示する。
+   画面の外では止まる。「動きを減らす」設定では 04（球が輝いた状態）を1枚の絵として表示する。
    ========================================================= */
 (function () {
   'use strict';
@@ -225,6 +225,48 @@
   }
   meshes.forEach(function (im) { if (im.instanceColor) { im.instanceColor.setUsage(THREE.DynamicDrawUsage); im.instanceColor.needsUpdate = true; } });
 
+  /* ---------- 05 拡がり：球から外へ拡散する光の粒 ---------- */
+  var NP = small ? 700 : 1500;
+  var pDir = new Float32Array(NP * 3), pDist = new Float32Array(NP), pSize = new Float32Array(NP), pPh = new Float32Array(NP), pCol = new Float32Array(NP * 3);
+  var pPal = [new THREE.Color('#d9c8ff'), new THREE.Color('#9fdcff'), new THREE.Color('#ffffff'), new THREE.Color('#e9a6ff'), new THREE.Color('#7f9cff')];
+  for (var q = 0; q < NP; q++) {
+    var dv = new THREE.Vector3(rnd() - .5, rnd() - .5, rnd() - .5).normalize();
+    pDir[q * 3] = dv.x; pDir[q * 3 + 1] = dv.y * 0.85; pDir[q * 3 + 2] = dv.z;
+    pDist[q] = 2.5 + Math.pow(rnd(), 0.8) * 11;
+    pSize[q] = rnd() < 0.06 ? 2.4 + rnd() * 2 : 0.7 + rnd() * 1.3;
+    pPh[q] = rnd();
+    var pc = pPal[Math.floor(rnd() * pPal.length)]; pCol[q * 3] = pc.r; pCol[q * 3 + 1] = pc.g; pCol[q * 3 + 2] = pc.b;
+  }
+  var pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pDir, 3));
+  pGeo.setAttribute('aDist', new THREE.BufferAttribute(pDist, 1));
+  pGeo.setAttribute('aSize', new THREE.BufferAttribute(pSize, 1));
+  pGeo.setAttribute('aPh', new THREE.BufferAttribute(pPh, 1));
+  pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+  var pMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true,
+    uniforms: { uR: { value: 1 }, uS: { value: 0 }, uT: { value: 0 }, uPx: { value: 1 }, uMap: { value: dot } },
+    vertexShader: [
+      'attribute float aDist; attribute float aSize; attribute float aPh; uniform float uR; uniform float uS; uniform float uT; uniform float uPx;',
+      'varying vec3 vC; varying float vA;',
+      'void main(){',
+      '  vC = color;',
+      '  float drift = fract(uT * .04 + aPh) * .8 * uS;',                          // ゆっくり流れ続ける
+      '  float d = uR * .95 + uS * aDist + drift;',
+      '  float a = uT * .03 * (aPh - .5);',
+      '  vec3 p = position * d; p = vec3(p.x * cos(a) - p.z * sin(a), p.y + uS * .4 * (aPh - .5), p.x * sin(a) + p.z * cos(a));',
+      '  vec4 mv = modelViewMatrix * vec4(p, 1.);',
+      '  vA = smoothstep(0., .08, uS) * (1. - .55 * uS * smoothstep(.0, 1., aDist / 13.)) * (.6 + .4 * sin(uT * 2. + aPh * 40.));',
+      '  gl_PointSize = aSize * uPx * (10. / -mv.z);',
+      '  gl_Position = projectionMatrix * mv;',
+      '}'].join('\n'),
+    fragmentShader: 'uniform sampler2D uMap; varying vec3 vC; varying float vA; void main(){ vec4 t = texture2D(uMap, gl_PointCoord); gl_FragColor = vec4(vC, t.a * vA); }'
+  });
+  var sparks = new THREE.Points(pGeo, pMat); sparks.frustumCulled = false; world.add(sparks);
+  // 04 の終わりに、球が一度強く輝く光
+  var flashS = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xf2ecff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+  world.add(flashS);
+
   /* ---------- 光の波（05）と背景の星 ---------- */
   var waves = [];
   for (var w = 0; w < 3; w++) {
@@ -256,17 +298,18 @@
   if (!reduce) window.addEventListener('pointermove', function (e) { mouse.tx = e.clientX / innerWidth - .5; mouse.ty = e.clientY / innerHeight - .5; }, { passive: true });
 
   function draw(t) {
-    var p = reduce ? 0.68 : progress();
+    var p = reduce ? 0.79 : progress();
     var s = p * 5;
     if (!reduce) setStage(Math.min(4, Math.floor(s * 0.999)));
     if (meter) meter.style.transform = 'scaleX(' + Math.max(0.04, p).toFixed(3) + ')';
 
     var gather = ease((s - 0.55) / 0.9);     // 漂う → 横の軌道
     var axisOn = ease((s - 1.7) / 0.8);      // 縦の軸
-    var shell = ease((s - 2.6) / 0.9);       // 横の軌道 → 球をつつむ殻
-    var burst = ease((s - 4.0) / 0.9);       // 殻 → 外へ広がる
-    var R = 0.42 + ease(s / 4.0) * 0.62 + burst * 0.12;      // 学ぶほど大きくなる
-    var bright = 0.45 + ease(s / 4.0) * 0.45 + burst * 0.1;
+    var absorb = ease((s - 2.85) / 0.95);    // 04：かけらが球の中心へ吸い込まれる
+    var burst = ease((s - 4.0) / 0.95);      // 05：光の粒になって拡散する
+    var flash = Math.exp(-Math.pow((s - 3.82) / 0.2, 2));   // 吸い込み終わりの輝き
+    var R = 0.42 + ease(s / 3.8) * 0.58 + absorb * 0.16 + burst * 0.04;   // 学ぶほど、吸い込むほど大きくなる
+    var bright = Math.min(1.25, 0.45 + ease(s / 3.8) * 0.35 + absorb * 0.4 + flash * 0.25);
 
     // 視点の動き（ゆっくり）
     mouse.x += (mouse.tx - mouse.x) * 0.04; mouse.y += (mouse.ty - mouse.y) * 0.04;
@@ -280,7 +323,10 @@
     nbMat.uniforms.uS.value = R * DPR * (viewH / 900) * 9;
     gases.forEach(function (g, i) { g.material.rotation = g.userData.r + t * (0.03 + i * 0.012) * (i % 2 ? -1 : 1); g.material.opacity = 0.2 + bright * 0.26; });
     heart.material.opacity = 0.2 + bright * 0.25;
-    halo.material.opacity = 0.12 + bright * 0.16 + burst * 0.08;
+    halo.material.opacity = 0.12 + bright * 0.16 + flash * 0.35 + burst * 0.06;
+    heart.scale.setScalar(0.4 + absorb * 0.25 + flash * 0.9);
+    flashS.scale.setScalar(R * (3 + flash * 5)); flashS.material.opacity = flash * 0.55 + absorb * 0.12 * (1 - burst);
+    pMat.uniforms.uR.value = R; pMat.uniforms.uS.value = burst; pMat.uniforms.uT.value = t; pMat.uniforms.uPx.value = DPR * (viewH / 900) * 9;
     Lv.copy(LD).transformDirection(world.matrixWorld).transformDirection(camera.matrixWorldInverse);
     glassMat.uniforms.uL.value.copy(Lv); glassMat.uniforms.uB.value = 0.6 + bright * 0.5;
     orbLight.intensity = 0.8 + bright * 2.6; orbLight.distance = 5 + R * 7;
@@ -298,16 +344,16 @@
 
     for (var i = 0; i < shards.length; i++) {
       var d = shards[i];
-      var th = d.th + t * d.w * (1 + gather * 0.5);
-      var ph = mix(d.phB, d.phS, shell);
-      var r = mix(R * 1.9 + 0.5 + d.rB * 0.9, R * 1.72 + 0.45 + d.rS * 0.35, shell);
-      r *= 1 + burst * (1.1 + d.rD * 1.4);
-      ph = mix(ph, ph + (d.rD - 0.5) * 0.6, burst);
+      // 吸い込まれるかけらは、それぞれ少しずつ時間をずらして、渦を巻きながら中心へ
+      var ab = ease((absorb - d.rD * 0.35) / 0.65);
+      var th = d.th + t * d.w * (1 + gather * 0.5) + ab * (2.6 + d.rS * 2.2);
+      var ph = mix(d.phB, d.phS, ease(ab * 1.4));
+      var r = mix(R * 1.9 + 0.5 + d.rB * 0.9, 0, ab);
       O.set(r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th));
       P.copy(d.A); P.x += Math.sin(t * 0.21 + i) * 0.35; P.y += Math.cos(t * 0.17 + i * 1.3) * 0.25;
       P.lerp(O, gather);
       E.set(d.rot.x + t * d.spin.x, d.rot.y + t * d.spin.y, d.rot.z + t * d.spin.z); Q.setFromEuler(E);
-      var sc = d.size * (1 - burst * 0.35); S.set(sc, sc, sc);
+      var sc = d.size * clamp((r - R * 0.55) / (R * 0.6), 0, 1); S.set(sc, sc, sc);   // 球の中に入ると消える
       M.compose(P, Q, S); d.mesh.setMatrixAt(d.idx, M);
 
       // ガラスの球の裏側に回ったら暗く（ガラス越しに見える）
@@ -317,7 +363,7 @@
         var ang = V.angleTo(Cc);
         dim = mix(0.16, 1, ease((ang - angR * 0.82) / (angR * 0.22)));
       }
-      d.mesh.setColorAt(d.idx, col.copy(d.base).multiplyScalar(dim));
+      d.mesh.setColorAt(d.idx, col.copy(d.base).multiplyScalar(dim * (1 + ab * 0.9)));   // 近づくほど明るく
     }
     meshes.forEach(function (im) { im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; });
 

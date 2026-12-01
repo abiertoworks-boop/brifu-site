@@ -66,7 +66,7 @@
 <main class="sp-body svx">
 <!-- ===================== HERO：画面いっぱいの写真と大きな見出し ===================== -->
 <section class="svx-hero" id="top">
-  <div class="svx-hero__bg" aria-hidden="true"><img src="images/brain-space.jpg" alt="" width="1500" height="1018" decoding="async"></div>
+  <div class="svx-hero__bg" aria-hidden="true"><div class="svx-hero__photo"></div><canvas id="svx-hero-canvas"></canvas><div class="svx-hero__glow"></div></div>
   <div class="container svx-hero__in">
     <div class="breadcrumb"><a href="index.html">TOP</a><span>/</span><span aria-current="page">SERVICE</span></div>
     <p class="svx-kicker">SERVICE — EQ PLATFORM</p>
@@ -145,21 +145,21 @@
       <p class="svx-lead" data-reveal>どの領域から始めても構いません。いまの目的に近いものをお選びください。</p>
     </div>
     <ul class="svx-paths" data-hoverimg>
-      <li class="area--academy" data-reveal><a href="#academy" data-img="images/entry-academy.jpg">
+      <li class="area--academy" data-reveal><a href="#academy" data-img="images/entry-academy.jpg" data-side="r" data-name="EQ Academy" data-no="01">
         <span class="svx-paths__want">EQを仕事や教育に取り入れたい<small>コンサルタント・講師、人材育成担当者、教育に携わる方など</small></span>
         <span class="svx-paths__to"><i aria-hidden="true">→</i>EQ Academy</span></a></li>
-      <li class="area--eqtm" data-reveal><a href="#eqtm" data-img="images/entry-eqtm.jpg">
+      <li class="area--eqtm" data-reveal><a href="#eqtm" data-img="images/entry-eqtm.jpg" data-side="l" data-name="EQTM" data-no="03">
         <span class="svx-paths__want">自分自身のEQを高めたい<small>学びと実践を通じて、自分の感情・認識・行動を育てたい方</small></span>
         <span class="svx-paths__to"><i aria-hidden="true">→</i>EQTM</span></a></li>
-      <li class="area--humanity" data-reveal><a href="#humanity" data-img="images/entry-humanity.jpg">
+      <li class="area--humanity" data-reveal><a href="#humanity" data-img="images/entry-humanity.jpg" data-side="l" data-name="EQ Humanity" data-no="02">
         <span class="svx-paths__want">EQのプロとして、人の成長を支えたい<small>EIA STEP2まで進んだ方</small></span>
         <span class="svx-paths__to"><i aria-hidden="true">→</i>EQ Humanity</span></a></li>
-      <li class="area--nexus" data-reveal><a href="#nexus" data-img="images/entry-nexus.jpg">
+      <li class="area--nexus" data-reveal><a href="#nexus" data-img="images/entry-nexus.jpg" data-side="r" data-name="EQ Business Nexus" data-no="04">
         <span class="svx-paths__want">事業・組織の課題を解決したい<small>経営者・事業責任者・人事責任者・次世代リーダーの方</small></span>
         <span class="svx-paths__to"><i aria-hidden="true">→</i>EQ Business Nexus</span></a></li>
     </ul>
   </div>
-  <figure class="svx-float" aria-hidden="true"><img alt=""></figure>
+  <figure class="svx-float" aria-hidden="true"><img alt=""><figcaption class="svx-float__name"><small></small><b></b></figcaption></figure>
 </section>
 
 <!-- ===================== 4つの領域：写真と本文の章 ===================== -->
@@ -271,6 +271,15 @@
       <h2 class="svx-h2 tr" id="paths-title"><span class="tr-line"><span>目的に応じてつながる、</span></span><span class="tr-line"><span>学びと成長</span></span></h2>
       <p class="svx-lead" data-reveal>それぞれの領域は独立していますが、ご希望や成長に応じて次の学びへ進むことができます。</p>
     </div>
+    <div class="svx-how" data-reveal>
+      <p class="svx-how__k">HOW TO PROGRESS — 学びの進み方</p>
+      <ol class="svx-how__steps">
+        <li><span class="svx-how__no">STEP 01</span><h3>出会う・選ぶ</h3><p>EQとの出会いの入口「EQ Gate」で、EQに触れ、自分を知るきっかけをつくれます。目的が決まっていれば、どの領域から始めても構いません。</p></li>
+        <li><span class="svx-how__no">STEP 02</span><h3>学び、実践する</h3><p>選んだ領域で学び、日常・仕事・組織の中で実践します。学んだことを実践し、気づきを次の学びに戻す——この循環で、力を高めていきます。</p></li>
+        <li><span class="svx-how__no">STEP 03</span><h3>次の学びへ進む</h3><p>さらに成長したいと感じたとき、ご希望に応じて次の領域へ進めます。次の領域への移行は必須ではありません。</p></li>
+      </ol>
+      <p class="svx-how__note">対象によって、学ぶ順番が一律に決まるわけではありません。代表的な進み方は、次の2つです。</p>
+    </div>
     <div class="svx-flows">
       <div class="svx-flow" data-reveal>
         <p class="svx-flow__line"><span class="area--academy">EQ Academy</span><i aria-hidden="true"></i><span class="area--eqtm">EQTM</span></p>
@@ -371,6 +380,8 @@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script src="js/main.js"></script>
 <script src="js/effects.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/service.js"></script>
+<script src="js/service-hero.js"></script>
 </body>
 </html>

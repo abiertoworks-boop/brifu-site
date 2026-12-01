@@ -807,8 +807,18 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 52px) 52px);pointer-ev
 .contact-cta__actions{margin-top:38px;display:flex;flex-wrap:wrap;gap:14px}
 .contact-cta__mail{margin-top:18px;font-size:14px;color:rgba(255,255,255,.66);letter-spacing:.04em}
 .contact-cta__mail a{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4)}
-/* 左辺を短く、右辺を長くした台形の枠で、奥から手前へ向かう奥行きを出す */
-.contact-cta__photo{margin:0;overflow:hidden;aspect-ratio:5/4;clip-path:polygon(0 18%,100% 0,100% 100%,0 82%)}
+/* 左辺を短く、右辺を長くした台形の枠で、奥から手前へ向かう奥行きを出す。
+   動き：①スクロールに合わせて左辺が開き、奥から手前へ近づく（--d：0〜1、js/main.js）
+         ②写真がゆっくり寄ったり引いたりする　③ときどき、光の帯が窓ガラスを斜めに横切る */
+.contact-cta__photo{--d:1;position:relative;margin:0;overflow:hidden;aspect-ratio:5/4;
+  clip-path:polygon(0 calc(18% + 10% * (1 - var(--d))),100% 0,100% 100%,0 calc(82% - 10% * (1 - var(--d))))}
+.contact-cta__photo img{animation:ctaDrift 16s ease-in-out infinite alternate;transform-origin:62% 50%}
+.contact-cta__photo::after{content:"";position:absolute;inset:-20% -60%;pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.22) 49%,rgba(157,239,255,.12) 52%,transparent 58%);
+  transform:translateX(-60%);animation:ctaSweep 7s cubic-bezier(.55,0,.25,1) infinite 1.2s}
+@keyframes ctaDrift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-2%,-1%,0)}}
+@keyframes ctaSweep{0%{transform:translateX(-60%)}38%,100%{transform:translateX(60%)}}
+@media (prefers-reduced-motion:reduce){.contact-cta__photo img,.contact-cta__photo::after{animation:none}.contact-cta__photo::after{display:none}}
 .contact-cta__photo img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* ボタン：大きく・はっきり・押せる面がわかる（白地×濃紺文字でいちばん読みやすい組み合わせ） */
@@ -819,8 +829,9 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 52px) 52px);pointer-ev
 .cta-btn__ico svg{width:20px;height:20px}
 .cta-btn--primary{background:#fff;color:var(--navy-900)}
 .cta-btn--primary .cta-btn__ico{background:var(--blue-600);color:#fff}
-/* 相談するボタンは横に長く：文字は左、矢印は右端（全ページ共通） */
-.contact-cta .cta-btn--primary{min-width:min(100%,340px);justify-content:space-between}
+/* 相談するボタンと、隣のボタンの長さをそろえる（全ページ共通） */
+.contact-cta__actions{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.contact-cta .cta-btn--primary{justify-content:space-between}
 .cta-btn--secondary{padding:10px 30px 10px 12px;background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(255,255,255,.6)}
 .cta-btn--secondary .cta-btn__ico{width:40px;height:40px;background:rgba(255,255,255,.12)}
 @media (hover:hover){
@@ -835,7 +846,7 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 52px) 52px);pointer-ev
   .contact-cta__photo{order:-1;aspect-ratio:3/2;clip-path:polygon(0 12%,100% 0,100% 100%,0 88%)}
 }
 @media (max-width:560px){
-  .contact-cta__actions{flex-direction:column;align-items:stretch}
+  .contact-cta__actions{display:grid;grid-auto-flow:row}
   .cta-btn{width:100%;justify-content:space-between;font-size:16px}
   .cta-btn--secondary{justify-content:flex-start}
 }

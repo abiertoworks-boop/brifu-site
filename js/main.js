@@ -257,6 +257,22 @@
     });
   }
 
+  /* ---------- 相談の写真：スクロールに合わせて左辺が開き、奥から手前へ近づく ---------- */
+  const ctaPhotos = document.querySelectorAll('.contact-cta__photo');
+  if (ctaPhotos.length && !reduceMotion) {
+    let ctaTick = false;
+    const ctaUpdate = () => {
+      ctaTick = false;
+      ctaPhotos.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const d = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * 0.9)));
+        el.style.setProperty('--d', d.toFixed(3));
+      });
+    };
+    window.addEventListener('scroll', () => { if (!ctaTick) { ctaTick = true; requestAnimationFrame(ctaUpdate); } }, { passive: true });
+    ctaUpdate();
+  }
+
   /* ---------- HERO : Three.js depth field ---------- */
   const heroCanvas = document.getElementById('hero-canvas');
   if (heroCanvas && hasThree && !reduceMotion) {

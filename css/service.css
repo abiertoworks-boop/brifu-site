@@ -34,9 +34,13 @@
 /* ---------- ヒーロー ---------- */
 .svx-hero{position:relative;min-height:max(640px,100svh);display:flex;align-items:flex-end;overflow:hidden;background:var(--night);color:#fff}
 .svx-hero__bg{position:absolute;inset:0}
-.svx-hero__bg img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;animation:svxZoom 2.8s var(--ease-out) both}
-.svx-hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,22,.35) 0%,rgba(4,8,22,.15) 40%,rgba(4,8,22,.88) 100%)}
-@keyframes svxZoom{from{transform:scale(1.14)}to{transform:none}}
+/* トップの背景の別バージョン：紺のグラデーション＋光の写真＋光の粒（js/service-hero.js）＋4色の輪 */
+.svx-hero{background:radial-gradient(120% 90% at 72% 38%,#0c2470 0%,var(--navy-900) 45%,var(--navy-950) 100%)}
+.svx-hero__photo{position:absolute;inset:0;background:url('../images/blue-light.jpg') center/cover;opacity:.38;mix-blend-mode:screen;transform:scale(1.1);animation:svxZoom 2.8s var(--ease-out) both}
+.svx-hero__bg canvas{position:absolute;inset:0;width:100%;height:100%}
+.svx-hero__glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 46% at 72% 42%,rgba(95,224,255,.2),transparent 70%),radial-gradient(45% 55% at 20% 85%,rgba(47,123,255,.26),transparent 70%)}
+.svx-hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,22,0) 45%,rgba(4,8,22,.7) 100%)}
+@keyframes svxZoom{from{transform:scale(1.22)}to{transform:scale(1.1)}}
 .svx-hero__in{position:relative;padding-bottom:clamp(80px,12vh,140px)}
 .svx-hero .breadcrumb{margin-bottom:28px}
 .svx-hero .svx-kicker{color:var(--cyan-400)}
@@ -74,9 +78,9 @@
 @media (hover:hover) and (min-width:901px){
   .svx-panel__more{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .7s var(--ease-out)}
   .svx-panel__catch{max-width:16em}
-  .svx-panels:hover .svx-panel img{filter:brightness(.45) saturate(.8)}
+  .svx-panels:hover .svx-panel img{filter:brightness(.42) saturate(.8)}
   .svx-panel:hover,.svx-panel:focus-within{flex-grow:2.6}
-  .svx-panel:hover img,.svx-panel:focus-within img{transform:none;filter:brightness(1.02) saturate(1.05)}
+  .svx-panels .svx-panel:hover img,.svx-panels .svx-panel:focus-within img,.svx-panels .svx-panel.is-active img{transform:none;filter:brightness(1.08) saturate(1.08)}
   .svx-panel:hover .svx-panel__more,.svx-panel:focus-within .svx-panel__more{opacity:1;transform:none;transition-delay:.25s}
 }
 .svx-base{margin-top:clamp(64px,8vw,110px);text-align:center;font-family:'Shippori Mincho','Noto Serif JP',serif;font-size:clamp(22px,2.8vw,40px);font-weight:500;line-height:1.6;letter-spacing:.04em}
@@ -104,8 +108,18 @@
   .svx-paths a:hover .svx-paths__want{transform:translateX(14px);color:var(--c)}
   .svx-paths a:hover .svx-paths__to i{transform:translateX(6px);background:var(--c);color:#fff}
 }
-.svx-float{position:fixed;left:0;top:0;z-index:5;width:clamp(220px,20vw,320px);aspect-ratio:3/2;margin:0;overflow:hidden;border-radius:14px;pointer-events:none;opacity:0;transform:translate3d(-50%,-50%,0) scale(.85);transition:opacity .35s,transform .5s var(--ease-out)}
-.svx-float img{width:100%;height:100%;object-fit:cover}
+.svx-float{position:fixed;left:0;top:0;z-index:5;width:clamp(300px,27vw,420px);aspect-ratio:3/2;margin:0;overflow:hidden;border-radius:14px;pointer-events:none;opacity:0;transform:translate3d(-50%,-50%,0) scale(.85);transition:opacity .35s,transform .5s var(--ease-out)}
+.svx-float img{width:100%;height:100%;object-fit:cover;transform:scale(1);transform-origin:var(--zx,50%) 40%}
+.svx-float.is-zoom img{transform:scale(1.16);transition:transform 6.5s cubic-bezier(.22,.6,.2,1)}
+/* 事業名：写真の端に縦書きで。人物がいない側（data-side）に置き、その側だけ少し暗くして読ませる */
+.svx-float::after{content:"";position:absolute;top:0;bottom:0;width:30%;pointer-events:none}
+.svx-float.is-r::after{right:0;background:linear-gradient(270deg,rgba(4,8,22,.62),rgba(4,8,22,0))}
+.svx-float.is-l::after{left:0;background:linear-gradient(90deg,rgba(4,8,22,.62),rgba(4,8,22,0))}
+.svx-float__name{position:absolute;z-index:1;top:14px;bottom:14px;display:flex;flex-direction:row;align-items:flex-start;gap:12px;writing-mode:vertical-rl;color:#fff}
+.svx-float.is-r .svx-float__name{right:10px}
+.svx-float.is-l .svx-float__name{left:10px}
+.svx-float__name small{flex:none;font-family:var(--font-en);font-size:14px;font-weight:600;letter-spacing:.2em;color:var(--fc,#9defff)}
+.svx-float__name b{order:-1;font-family:var(--font-en);font-size:clamp(22px,1.9vw,30px);font-weight:600;line-height:1.15;letter-spacing:.08em;min-block-size:0;flex:0 1 auto}
 .svx-float.is-on{opacity:1}
 @media (max-width:760px){.svx-paths a{grid-template-columns:1fr;gap:12px}}
 
@@ -152,7 +166,18 @@
 .svx-connect{background:var(--night);color:#fff}
 .svx-connect .svx-kicker{color:var(--cyan-400)}
 .svx-connect .svx-lead,.svx-connect .svx-p{color:rgba(255,255,255,.8)}
-.svx-flows{margin-top:clamp(48px,6vw,80px);display:grid;gap:clamp(48px,6vw,80px)}
+.svx-how{margin-top:clamp(48px,6vw,80px)}
+.svx-how__k{font-family:var(--font-en);font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--cyan-400)}
+.svx-how__steps{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.5vw,56px);list-style:none;counter-reset:s}
+.svx-how__steps li{position:relative}
+.svx-how__no{font-family:var(--font-en);font-size:13px;font-weight:600;letter-spacing:.2em;color:var(--cyan-300)}
+.svx-how__steps h3{margin-top:10px;font-size:clamp(20px,1.8vw,26px);font-weight:700;line-height:1.5}
+.svx-how__steps p{margin-top:10px;font-size:15.5px;line-height:1.95;color:rgba(255,255,255,.8)}
+/* 段と段のあいだに、右へ進む細い矢印（流れを示す関係線） */
+.svx-how__steps li:not(:last-child)::after{content:"→";position:absolute;top:-2px;right:calc(clamp(28px,3.5vw,56px) / -2 - .5em);font-size:18px;color:rgba(255,255,255,.45)}
+.svx-how__note{margin-top:clamp(36px,4vw,56px);font-size:15.5px;line-height:1.9;color:rgba(255,255,255,.72)}
+@media (max-width:900px){.svx-how__steps{grid-template-columns:1fr}.svx-how__steps li:not(:last-child)::after{content:"↓";top:auto;bottom:-30px;right:auto;left:0}}
+.svx-flows{margin-top:clamp(32px,4vw,48px);display:grid;gap:clamp(48px,6vw,80px)}
 .svx-flow__line{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;font-family:var(--font-en);font-size:clamp(28px,4.2vw,64px);font-weight:600;line-height:1.2}
 .svx-flow__line span{color:var(--cl)}
 .svx-flow__line i{position:relative;flex:0 1 clamp(80px,14vw,220px);height:2px;background:rgba(255,255,255,.7);transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease-out) .3s}
@@ -166,7 +191,7 @@
 .svx-start .svx-actions{justify-content:center}
 
 @media (prefers-reduced-motion:reduce){
-  .svx-hero__bg img,.svx-hero__scroll::after,.svx-loop i{animation:none}
+  .svx-hero__photo,.svx-hero__scroll::after,.svx-loop i{animation:none}
   .svx-panel,.svx-panel img,.svx-panel__more,.svx-paths__want,.svx-flow__line i{transition:none}
   .svx-flow__line i{transform:none}
   .svx-float{display:none}

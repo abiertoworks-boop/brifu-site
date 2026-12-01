@@ -10,7 +10,7 @@
   if (!list || !fig) return;
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var img = fig.querySelector('img');
+  var img = fig.querySelector('img'), nameB = fig.querySelector('.svx-float__name b'), nameS = fig.querySelector('.svx-float__name small');
   var x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = false;
   function loop() {
     x += (tx - x) * 0.14; y += (ty - y) * 0.14;
@@ -19,7 +19,18 @@
   }
   [].forEach.call(list.querySelectorAll('a[data-img]'), function (a) {
     a.addEventListener('pointerenter', function (e) {
-      if (img.getAttribute('src') !== a.getAttribute('data-img')) img.setAttribute('src', a.getAttribute('data-img'));
+      if (img.getAttribute('src') !== a.getAttribute('data-img')) {
+        img.setAttribute('src', a.getAttribute('data-img'));
+        // 事業名（縦書き）と、置く側（人物にかからない側）
+        var side = a.getAttribute('data-side') || 'r';
+        fig.classList.toggle('is-r', side === 'r'); fig.classList.toggle('is-l', side === 'l');
+        fig.style.setProperty('--zx', side === 'r' ? '30%' : '70%');           // ズームは人物の側へ寄せる
+        fig.style.setProperty('--fc', getComputedStyle(a.parentNode).getPropertyValue('--cl') || '#9defff');
+        if (nameB) nameB.textContent = a.getAttribute('data-name') || '';
+        if (nameS) nameS.textContent = a.getAttribute('data-no') || '';
+        // 写真をゆっくりズームアップ（行が替わるたびに最初から）
+        fig.classList.remove('is-zoom'); void fig.offsetWidth; fig.classList.add('is-zoom');
+      }
       if (!on) { x = tx = e.clientX; y = ty = e.clientY; }
       on = true; fig.classList.add('is-on'); if (!raf) raf = requestAnimationFrame(loop);
     });
