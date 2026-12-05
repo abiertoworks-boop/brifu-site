@@ -647,19 +647,37 @@ ol.eqx-orb__stages{width:min(540px,46%)}
 .eqx-mq__arr{width:clamp(56px,5.6vw,84px);opacity:.38}
 
 /* =========================================================
-   5つの変化：スマホでは写真の全体を見せる（横長の写真を縦の画面いっぱいに広げると、人物が切れてしまうため）
-   写真は元の縦横比のまま画面の幅いっぱいに置き、その下に言葉。まわりは同じ写真をぼかして暗くした背景
+   5つの変化：スマホ
+   写真は1枚目と同じくらいの大きさの枠に入れ、人物が切れない位置で見せる（--os・--ar は eq.html の各場面）。
+   言葉は写真の空いている側（data-sp）に縦書きで重ねる。枠のまわりは同じ写真をぼかして暗くした背景
    ========================================================= */
 .eqx-scene__amb{display:none}
+.eqx-scene__frame{display:contents}
 @media (max-width:760px){
-  .eqx-scene{display:flex;flex-direction:column;justify-content:center;padding:84px 0 88px}
+  .eqx-scene{display:flex;flex-direction:column;justify-content:center;padding:84px 0 88px;color:inherit!important}
   .eqx-scene__amb{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--o);
     filter:blur(22px) brightness(.4) saturate(1.15);transform:scale(1.2)}
-  .eqx-scene img:not(.eqx-scene__amb){position:relative;inset:auto;z-index:1;width:100%;height:auto;max-height:56vh;object-fit:contain;
+  .eqx-scene__frame{display:block;position:relative;z-index:1;width:100%;aspect-ratio:var(--ar,1600/1367);overflow:hidden}
+  .eqx-scene__frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--os,50% 50%);
     transform:scale(calc(1.04 - var(--sp,0) * .04))}
-  .eqx-scene.is-past img:not(.eqx-scene__amb){transform:none}
-  .eqx-scene figcaption{position:relative;top:auto;bottom:auto;z-index:2;padding:22px 22px 0;background:none;gap:10px}
-  .eqx-scene__ja b{font-size:clamp(46px,13vw,72px)}
-  .eqx-scene__ja > span{font-size:20px}
+  .eqx-scene.is-past .eqx-scene__frame img{transform:none}
+  /* 言葉：縦書き。右から「英字の見出し → 大きな言葉 → が変わる。」の順に並ぶ */
+  .eqx-scene figcaption{position:absolute;z-index:2;top:16px;bottom:16px;left:auto!important;right:auto!important;transform:none;
+    writing-mode:vertical-rl;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:0;background:none;text-align:start!important;color:inherit}
+  .eqx-scene[data-sp="l"] figcaption{left:18px!important}
+  .eqx-scene[data-sp="r"] figcaption{right:18px!important}
+  .eqx-scene .eqx-scene__en{font-size:12px;letter-spacing:.18em;white-space:nowrap}
+  .eqx-scene__ja{display:flex;flex-direction:column;gap:6px}   /* 縦書きでは column が「右から左へ並ぶ」向き */
+  .eqx-scene__ja b{font-size:clamp(40px,12.5vw,56px);line-height:1.05;padding:0 .06em}
+  .eqx-scene__ja > span{font-size:18px;letter-spacing:.14em;padding-top:.6em}
+  .eqx-scene:nth-of-type(5) .eqx-scene__ja b{font-size:clamp(34px,9.6vw,42px)}
+  /* 1〜4：「が変わる。」は大きな言葉のすぐ下に続け、1列にまとめる（写真の空いた所が狭くても人物にかからない） */
+  .eqx-scene:not(:nth-of-type(5)) .eqx-scene__ja{flex-direction:row;gap:4px}
+  .eqx-scene:not(:nth-of-type(5)) .eqx-scene__ja > span{padding-top:0}
+  /* 写真の明るさに合わせた文字色（PC と同じ考え方） */
+  .eqx-scene:nth-of-type(1),.eqx-scene:nth-of-type(3),.eqx-scene:nth-of-type(5){color:var(--ink-900)!important}
+  .eqx-scene:nth-of-type(1) .eqx-scene__en,.eqx-scene:nth-of-type(3) .eqx-scene__en,.eqx-scene:nth-of-type(5) .eqx-scene__en{color:var(--blue-600)!important}
+  .eqx-scene:nth-of-type(2),.eqx-scene:nth-of-type(4){color:#fff!important}
+  .eqx-scene:nth-of-type(2) .eqx-scene__en,.eqx-scene:nth-of-type(4) .eqx-scene__en{color:var(--cyan-300)!important}
   .eqx-static .eqx-scene{height:auto;padding:40px 0}
 }
