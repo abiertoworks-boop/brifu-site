@@ -645,3 +645,21 @@ ol.eqx-orb__stages{width:min(540px,46%)}
 /* 06 RIPPLE の流れる言葉：ゴシック体。矢印は薄く・小さめにして、文字と釣り合わせる */
 .eqx-mq__item b{font-family:var(--font-jp);font-weight:700;font-size:clamp(34px,4.8vw,70px);letter-spacing:.02em}
 .eqx-mq__arr{width:clamp(56px,5.6vw,84px);opacity:.38}
+
+/* =========================================================
+   5つの変化：スマホでは写真の全体を見せる（横長の写真を縦の画面いっぱいに広げると、人物が切れてしまうため）
+   写真は元の縦横比のまま画面の幅いっぱいに置き、その下に言葉。まわりは同じ写真をぼかして暗くした背景
+   ========================================================= */
+.eqx-scene__amb{display:none}
+@media (max-width:760px){
+  .eqx-scene{display:flex;flex-direction:column;justify-content:center;padding:84px 0 88px}
+  .eqx-scene__amb{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--o);
+    filter:blur(22px) brightness(.4) saturate(1.15);transform:scale(1.2)}
+  .eqx-scene img:not(.eqx-scene__amb){position:relative;inset:auto;z-index:1;width:100%;height:auto;max-height:56vh;object-fit:contain;
+    transform:scale(calc(1.04 - var(--sp,0) * .04))}
+  .eqx-scene.is-past img:not(.eqx-scene__amb){transform:none}
+  .eqx-scene figcaption{position:relative;top:auto;bottom:auto;z-index:2;padding:22px 22px 0;background:none;gap:10px}
+  .eqx-scene__ja b{font-size:clamp(46px,13vw,72px)}
+  .eqx-scene__ja > span{font-size:20px}
+  .eqx-static .eqx-scene{height:auto;padding:40px 0}
+}

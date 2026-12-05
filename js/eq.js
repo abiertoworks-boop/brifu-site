@@ -56,6 +56,14 @@
   // 5つの場面（.eqx-scene）。場面の中の進み具合（--sp：0〜1）も渡し、写真のゆっくりした動きに使う
   var scenes = story ? [].slice.call(story.querySelectorAll('.eqx-scene')) : [];
   var navs = story ? [].slice.call(story.querySelectorAll('.eqx-scenes__nav li')) : [];
+  // スマホでは写真の全体を見せる。まわりの余白は、同じ写真をぼかして暗くした背景で埋める（css/eq.css の .eqx-scene__amb）
+  scenes.forEach(function (sc) {
+    var im = sc.querySelector('img');
+    if (!im || sc.querySelector('.eqx-scene__amb')) return;
+    var amb = im.cloneNode(false);
+    amb.className = 'eqx-scene__amb'; amb.alt = ''; amb.setAttribute('aria-hidden', 'true');
+    sc.insertBefore(amb, im);
+  });
   var storyIdx = -1;
   function updateStory() {
     if (!story || !scenes.length) return;
