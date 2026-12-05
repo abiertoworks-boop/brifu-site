@@ -70,7 +70,9 @@
   document.querySelectorAll('.cc-chars').forEach((el) => {
     let n = 0;
     el.querySelectorAll('.l').forEach((line) => {
-      line.innerHTML = Array.from(line.textContent).map((ch) => `<span class="cc-ch" style="--i:${n++}">${ch}</span>`).join('');
+      // 文節ごとに .ph でまとめてから一文字ずつに（iPhone で言葉の途中で改行しないように。js/linebreak.js）
+      const parts = window.BrifuPhrase ? window.BrifuPhrase.phrases(line.textContent) : [line.textContent];
+      line.innerHTML = parts.map((part) => '<span class="ph">' + Array.from(part).map((ch) => `<span class="cc-ch" style="--i:${n++}">${ch}</span>`).join('') + '</span>').join('');
     });
   });
   once(document.querySelectorAll('.cc-chars'), 'is-in', { threshold: 0.3 });

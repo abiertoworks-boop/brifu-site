@@ -45,12 +45,19 @@
       [].slice.call(node.childNodes).forEach(function (child) {
         if (child.nodeType === 3) {
           var frag = document.createDocumentFragment();
-          child.nodeValue.split('').forEach(function (c) {
-            var s = document.createElement('i');
-            s.className = 'ch';
-            s.textContent = c;
-            s.style.setProperty('--i', i++);
-            frag.appendChild(s);
+          // 文節ごとに .ph でまとめてから一文字ずつに（js/linebreak.js）
+          var parts = window.BrifuPhrase ? window.BrifuPhrase.phrases(child.nodeValue) : [child.nodeValue];
+          parts.forEach(function (part) {
+            var ph = document.createElement('span');
+            ph.className = 'ph';
+            part.split('').forEach(function (c) {
+              var s = document.createElement('i');
+              s.className = 'ch';
+              s.textContent = c;
+              s.style.setProperty('--i', i++);
+              ph.appendChild(s);
+            });
+            frag.appendChild(ph);
           });
           node.replaceChild(frag, child);
         } else if (child.nodeType === 1 && child.tagName !== 'BR') {

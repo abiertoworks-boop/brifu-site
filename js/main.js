@@ -92,12 +92,19 @@
             if (n.nodeType === 3) {
               if (!n.textContent.length) return;
               const frag = document.createDocumentFragment();
-              Array.from(n.textContent).forEach((c) => {
-                const i = document.createElement('i');
-                const blank = c === ' ' || c === '　';
-                i.className = blank ? 'ch sp' : 'ch';
-                i.textContent = blank ? ' ' : c;
-                frag.appendChild(i);
+              // 文節ごとに .ph でまとめる（iPhone で言葉の途中で改行しないように。js/linebreak.js）
+              const parts = window.BrifuPhrase ? window.BrifuPhrase.phrases(n.textContent) : [n.textContent];
+              parts.forEach((part) => {
+                const ph = document.createElement('span');
+                ph.className = 'ph';
+                Array.from(part).forEach((c) => {
+                  const i = document.createElement('i');
+                  const blank = c === ' ' || c === '\u3000';
+                  i.className = blank ? 'ch sp' : 'ch';
+                  i.textContent = blank ? '\u00a0' : c;
+                  ph.appendChild(i);
+                });
+                frag.appendChild(ph);
               });
               node.replaceChild(frag, n);
             } else if (n.nodeType === 1) walk(n);

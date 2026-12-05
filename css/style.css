@@ -46,6 +46,12 @@ body{
   overflow-x:hidden;
   font-feature-settings:"palt";
 }
+/* スマホで画面全体が左右に動かないように固定する。
+   iPhone の Safari は body だけの overflow-x では横の動きが止まらないため、html にも付ける。
+   clip は sticky（スクロールで止まる部分）をこわさない。ページ自体は縦の動きとピンチ拡大だけ受け付ける */
+html{overflow-x:hidden;overscroll-behavior-x:none}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+html,body{touch-action:pan-y pinch-zoom}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -62,6 +68,13 @@ h1,h2,h3,.h-display,.h-1,.h-2{text-wrap:balance}
 /* line breaks that only make sense on a wide screen */
 /* a paragraph step inside one text block: a line break plus breathing room between ideas */
 .pgap{display:block;height:.85em}
+/* 文節のまとまり（js/linebreak.js）：中では改行しない */
+.ph{display:inline-block;white-space:nowrap}
+/* スマホ：見出しや短い文は各行の長さをそろえ、最後の行に1〜2文字だけ残らないようにする（行数は増やさない） */
+@media (max-width:900px){
+  h1,h2,h3,h4,h5,h6,dt,th,figcaption,small,label,.l,.lead,[class*="__title"],[class*="__catch"],[class*="__ttl"],[class*="__want"]{text-wrap:balance}
+  p,li,dd,td,blockquote{text-wrap:pretty}
+}
 br.pc{display:none}
 @media (min-width:901px){br.pc{display:inline}}
 br.sp{display:none}
@@ -1028,7 +1041,7 @@ a.path:hover .arr{transform:translateX(5px)}
 .nx-steps em{grid-column:3;grid-row:1;font-style:normal;font-size:13px;color:var(--ink-500);letter-spacing:.06em}
 @media (max-width:760px){.nx-steps li{grid-template-columns:4em minmax(0,1fr)}.nx-steps em{grid-column:2;grid-row:auto}}
 .nx-price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
-.nx-price__num{font-family:var(--font-en);font-weight:600;font-size:clamp(48px,7vw,104px);line-height:1;letter-spacing:.01em;
+.nx-price__num{font-family:var(--font-en);font-weight:600;font-size:clamp(48px,7vw,104px);line-height:1;letter-spacing:.01em;white-space:nowrap;
   background:linear-gradient(90deg,#fff,#e6c67f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nx-price__num small{font-family:var(--font-jp);font-size:.3em;margin-left:.2em;-webkit-text-fill-color:#fff}
 .nx-price__name{font-size:14px;letter-spacing:.14em;color:#e6c67f;margin-bottom:14px}
@@ -1075,6 +1088,7 @@ a.path:hover .arr{transform:translateX(5px)}
 .cform__done{max-width:760px;margin-inline:auto;text-align:center;background:#fff;border-radius:24px;padding:clamp(36px,6vw,70px)}
 .cform__done p{margin:18px 0 30px;line-height:2;color:var(--ink-700)}
 .ctable__link{margin-left:12px;color:var(--blue-600);font-size:13px}
+@media (max-width:900px){.ctable__link{display:block;margin:6px 0 0}}
 
 /* PLATFORM: the whole card opens its page (the button is the visible label of one stretched link) */
 .stage .stage__link{position:static}
