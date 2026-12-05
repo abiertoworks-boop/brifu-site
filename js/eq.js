@@ -56,13 +56,18 @@
   // 5つの場面（.eqx-scene）。場面の中の進み具合（--sp：0〜1）も渡し、写真のゆっくりした動きに使う
   var scenes = story ? [].slice.call(story.querySelectorAll('.eqx-scene')) : [];
   var navs = story ? [].slice.call(story.querySelectorAll('.eqx-scenes__nav li')) : [];
-  // スマホでは写真の全体を見せる。まわりの余白は、同じ写真をぼかして暗くした背景で埋める（css/eq.css の .eqx-scene__amb）
+  // スマホでは、写真を1枚目と同じくらいの大きさの枠（.eqx-scene__frame）に入れ、言葉は写真の空いている側に縦書きで重ねる。
+  // 枠のまわりは、同じ写真をぼかして暗くした背景で埋める（css/eq.css の .eqx-scene__amb）。PC では枠は無いのと同じ（display: contents）
   scenes.forEach(function (sc) {
-    var im = sc.querySelector('img');
+    var im = sc.querySelector('img'), cap = sc.querySelector('figcaption');
     if (!im || sc.querySelector('.eqx-scene__amb')) return;
     var amb = im.cloneNode(false);
     amb.className = 'eqx-scene__amb'; amb.alt = ''; amb.setAttribute('aria-hidden', 'true');
     sc.insertBefore(amb, im);
+    var frame = document.createElement('div');
+    frame.className = 'eqx-scene__frame';
+    sc.insertBefore(frame, im);
+    frame.appendChild(im); if (cap) frame.appendChild(cap);
   });
   var storyIdx = -1;
   function updateStory() {
