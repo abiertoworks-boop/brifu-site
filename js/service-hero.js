@@ -13,7 +13,7 @@
   var THREE = window.THREE;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = window.matchMedia('(max-width: 760px)').matches;
-  var hero = canvas.closest('.svx-hero');
+  var hero = canvas.closest('.hero');
 
   var renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true }); } catch (e) { return; }
@@ -54,7 +54,7 @@
     var g = new THREE.Group();
     g.rotation.set(Math.PI / 2 + (k - 1.5) * 0.36, k * 0.8, (k % 2 ? -1 : 1) * 0.25);
     var R = 4.2 + k * 1.05;
-    g.add(new THREE.Mesh(new THREE.TorusGeometry(R, 0.012, 6, 200), new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.38 })));
+    g.add(new THREE.Mesh(new THREE.TorusGeometry(R, 0.012, 6, 200), new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.5 })));
     var head = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: hex, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }));
     head.scale.setScalar(0.75); g.add(head);
     var trail = [];

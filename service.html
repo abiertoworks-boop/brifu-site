@@ -65,18 +65,28 @@
 
 <main class="sp-body svx">
 <!-- ===================== HERO：画面いっぱいの写真と大きな見出し ===================== -->
-<section class="svx-hero" id="top">
-  <div class="svx-hero__bg" aria-hidden="true"><div class="svx-hero__photo"></div><canvas id="svx-hero-canvas"></canvas><div class="svx-hero__glow"></div></div>
-  <div class="container svx-hero__in">
-    <div class="breadcrumb"><a href="index.html">TOP</a><span>/</span><span aria-current="page">SERVICE</span></div>
-    <p class="svx-kicker">SERVICE — EQ PLATFORM</p>
-    <h1 class="svx-hero__title split-group">
+<!-- ===================== HERO：トップの最初の画面と同じ作り（青い光・光の粒・左上の大きな見出し・ボタン）。
+     光は反対側から差し、輪は4つの事業の色にして、トップの「兄弟」のような画面にする ===================== -->
+<section class="hero hero--svc" id="top">
+  <div class="hero__photo" aria-hidden="true"></div>
+  <canvas id="svx-hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container hero__content">
+    <div class="hero__crumb"><a href="index.html">TOP</a><span>/</span><span aria-current="page">SERVICE</span></div>
+    <div class="hero__label hero__label--jp">EQ Platform の4つの領域</div>
+    <h1 class="hero__title split-group">
       <span class="split-line"><span>目的に応じて選ぶ、</span></span>
       <span class="split-line"><span>4つの領域。</span></span>
     </h1>
-    <p class="svx-hero__lead" data-reveal>EQ Platformは、EQの知識・活用法・育成法を学ぶこと、自分自身のEQを高めること、EQプロを育成すること、ビジネスに活かすことをつなぐ、Brifuの教育体系です。基盤に「EQ認識理論」と「EQ人材育成法」を置いています。</p>
+    <p class="hero__lead" data-reveal data-delay=".5">学ぶ。成長する。人を育てる。ビジネスに活かす。</p>
+    <p class="hero__note" data-reveal data-delay=".6">EQ Platformは、EQの知識・活用法・育成法を学ぶこと、自分自身のEQを高めること、EQプロを育成すること、ビジネスに活かすことをつなぐ、Brifuの教育体系です。基盤に「EQ認識理論」と「EQ人材育成法」を置いています。</p>
+    <div class="hero__actions tp-actions" data-reveal data-delay=".7">
+      <a class="tp-btn tp-btn--primary tp-btn--lg" href="https://abiertoworks-boop.github.io/EQ2/" target="_blank" rel="noopener" data-magnetic>EQ Gateで体験する<span class="tp-ext" aria-hidden="true">↗</span></a>
+      <a class="tp-btn tp-btn--light tp-btn--lg" href="#overview">4つの領域を見る</a>
+      <a class="tp-btn tp-btn--ghost tp-btn--lg" href="contact.html">相談する</a>
+    </div>
   </div>
-  <a class="svx-hero__scroll" href="#overview"><span>SCROLL</span></a>
+  <div class="hero__scroll"><i></i>SCROLL</div>
 </section>
 
 <!-- ===================== OVERVIEW：4つの領域を、写真が広がるパネルで ===================== -->
