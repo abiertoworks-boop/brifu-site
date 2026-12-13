@@ -1848,3 +1848,17 @@ ol.tp-ripple__list{list-style:none;display:grid;gap:clamp(18px,2vw,26px)}
 #results.section{overflow:clip}
 #results .tp-proof{overflow:hidden}
 @media (max-width:560px){.tp-proof__nums{grid-template-columns:1fr;gap:22px}.tp-proof__nums .n{font-size:44px}.tp-proof__nums dt{min-height:0}}
+
+/* ===== スマホの「相談する」ボタン（画面下に固定）2026年12月 =====
+   影・光・色帯は使わない（DESIGN_RULES 第1章）。お問い合わせの区画とフッターが見えている間は隠す */
+.sp-cta{display:none}
+@media (max-width:900px){
+  .sp-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:400;
+    padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));background:var(--navy-950);
+    transition:transform .4s var(--ease-out),visibility 0s}
+  .sp-cta .tp-btn{width:100%}
+  .sp-cta.is-hidden,body.menu-open .sp-cta{transform:translateY(110%);visibility:hidden;
+    transition:transform .4s var(--ease-out),visibility 0s .4s}
+  body:has(.sp-cta){padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.sp-cta,.sp-cta.is-hidden{transition:none}}

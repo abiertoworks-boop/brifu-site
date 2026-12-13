@@ -1013,3 +1013,25 @@
     }, 700);
   });
 })();
+
+/* スマホの「相談する」ボタン：お問い合わせの区画・フッターが見えている間は隠す（2026年12月） */
+(function () {
+  const init = () => {
+  const bar = document.querySelector('.sp-cta');
+  if (!bar) return;
+  const targets = Array.from(document.querySelectorAll('.contact-cta, .footer'));
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const h = window.innerHeight;
+    const visible = targets.some((el) => { const r = el.getBoundingClientRect(); return r.top < h && r.bottom > 0; });
+    bar.classList.toggle('is-hidden', visible);
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+  };
+  // ボタンは本文の最後（このスクリプトより後）にあるため、読み込み完了後に動かす
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
