@@ -692,3 +692,16 @@ ol.eqx-orb__stages{width:min(540px,46%)}
 @media (max-width:760px){
   body:has(.sp-cta) ol.eqx-orb__stages{bottom:calc(168px + env(safe-area-inset-bottom))}
 }
+
+/* 見出しのラベル整理：EQ認識理論を大きな見出しに、「人は…」は小見出しとして */
+.eqx-h2--title{font-size:clamp(38px,5.2vw,76px);font-weight:700;line-height:1.2}
+.eqx-sub{margin-top:16px;font-size:clamp(18px,1.9vw,26px);font-weight:500;line-height:1.7;color:rgba(255,255,255,.86)}
+
+/* 5つの変化（スマホ）：5枚とも1枚目と同じ大きさにそろえ、人物の全身を見せる。
+   「人との関係」は二人の間の明るい窓の所に、少し小さめの縦書きで置く（data-sp="c"） */
+@media (max-width:760px){
+  .eqx-scene[data-sp="c"] figcaption{left:41%!important;right:auto!important;transform:translateX(-50%)!important;top:12px;bottom:auto;gap:6px}
+  .eqx-scene[data-sp="c"] .eqx-scene__ja{gap:4px}
+  .eqx-scene[data-sp="c"] .eqx-scene__ja b{font-size:clamp(26px,7.4vw,30px)}
+  .eqx-scene[data-sp="c"] .eqx-scene__ja > span{font-size:15px;padding-top:.4em}
+}

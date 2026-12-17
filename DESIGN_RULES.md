@@ -143,6 +143,7 @@ EQ Platform・EQ Business Nexus・EQ Gate で使っている「光が走る」�
 5. **4つの事業は Academy → Humanity → EQTM → Nexus の順** で並べる。事業ごとの色はいまの配色を維持する。
 6. **EQ Business Nexus の正式ページは外部サイト**（https://abiertoworks-boop.github.io/eq-business-nexus/）。サイト内の旧ページ（business.html・nexus.html）へはリンクしない。
 7. **「5つの領域」という言葉は使わない。** 自分 → 人との関係 → チーム → 組織 → 社会 は、事業ではなく「EQによって生まれる変化の広がり」として見せる（見出し：一人の変化が、人・チーム・組織・社会へ広がっていく。）。
+8. **区画の頭に小さな英字のラベルを置かない（2026年12月 依頼主の指示）。** 「01 FIND YOUR ENTRANCE」「02 — WHY THE HEART」「STEP 01」のような英字・番号のラベルは「AIっぽく」見えるため使わない。日本語の項目名（例：EQ認識理論）は番号を外して大きな見出しにし、続く一文は小見出しとして下に置く。フッターやパンくずの道案内は日本語で書く。商品名・サービス名（EQ Academy、EQ Gate など）は名前なので残してよい。
 
 ---
 

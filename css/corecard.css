@@ -20,9 +20,9 @@
 .cc-sec{position:relative;padding:clamp(120px,18vh,220px) var(--gx);overflow:hidden}
 /* section folio: a small vertical index in the gutter, like the margin of a book */
 .cc-label{position:absolute;left:calc(var(--gx) * .32);top:clamp(120px,18vh,220px);writing-mode:vertical-rl;
-  font-size:11px;letter-spacing:.32em;color:var(--mute);display:flex;gap:14px;align-items:center}
+  font-family:var(--serif);font-size:clamp(20px,1.7vw,26px);font-weight:600;letter-spacing:.18em;color:inherit;display:flex;gap:14px;align-items:center}
 .cc-label b{font-family:var(--font-en);font-weight:500;letter-spacing:.2em;color:inherit}
-@media (max-width:900px){.cc-label{position:static;writing-mode:horizontal-tb;margin-bottom:36px}}
+@media (max-width:900px){.cc-label{position:static;writing-mode:horizontal-tb;margin-bottom:24px;font-size:22px;letter-spacing:.12em}}
 
 .cc-link{position:relative;display:inline-block;padding-bottom:4px;color:inherit;font-weight:500;
   background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .5s var(--ease-out)}
