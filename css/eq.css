@@ -681,3 +681,14 @@ ol.eqx-orb__stages{width:min(540px,46%)}
   .eqx-scene:nth-of-type(2) .eqx-scene__en,.eqx-scene:nth-of-type(4) .eqx-scene__en{color:var(--cyan-300)!important}
   .eqx-static .eqx-scene{height:auto;padding:40px 0}
 }
+
+/* スマホ・タブレット（900px以下）では、画面の下に「相談する」ボタン（.sp-cta、高さ72px）が固定される。
+   5つの変化と光の球の「進み具合」の表示がボタンに隠れないよう、ボタンの上へ上げる */
+@media (max-width:900px){
+  body:has(.sp-cta) ol.eqx-scenes__nav{bottom:calc(84px + env(safe-area-inset-bottom))}
+  body:has(.sp-cta) .eqx-scene{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+  body:has(.sp-cta) .eqx-orb__meter{margin-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+@media (max-width:760px){
+  body:has(.sp-cta) ol.eqx-orb__stages{bottom:calc(168px + env(safe-area-inset-bottom))}
+}

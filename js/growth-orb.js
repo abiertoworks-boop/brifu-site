@@ -287,7 +287,7 @@
     renderer.setSize(w, h, false); camera.aspect = w / h; viewH = h;
     camera.position.z = w < 760 ? 16 : 12;
     world.position.x = w < 760 ? 0 : 2.7;     // PC は文字が左なので、球を右へ
-    world.position.y = w < 760 ? 1.7 : 0;
+    world.position.y = w < 760 ? (h / w < 1.9 ? 2.6 : 1.7) : 0;   // 縦の短いスマホでは、下の文字と重ならないよう少し上へ
     camera.updateProjectionMatrix();
     if (reduce) draw(0);
   }
