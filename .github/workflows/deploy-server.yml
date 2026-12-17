@@ -1,0 +1,96 @@
+# =========================================================
+# 株式会社Brifu サイトを、お使いのサーバーへアップロードする
+#
+# ・main に反映（公開）されるたびに、自動でサーバーへアップロードする
+# ・Actions 画面から手動でも動かせる。最初は「試しに実行」で、送る予定のファイルだけ確かめられる
+# ・サーバーの接続情報は、リポジトリの Settings → Secrets and variables → Actions に登録したものだけを使う
+#   （このファイルにも、ログにも、パスワードは書かれない）
+# ・接続情報がまだ登録されていないときは、何もせずに終わる（失敗にはしない）
+# ・作業用のファイル（*.md、.claude/、.github/、tools/ など）はサーバーに上げない
+# ・サーバーにある、このサイト以外のファイルは消さない（--delete は使わない）
+# 手順は DEPLOY.md を参照
+# =========================================================
+name: サーバーへアップロード
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '試しに実行（ファイルは送らず、送る予定の一覧だけ表示する）'
+        type: boolean
+        default: true
+
+concurrency:
+  group: deploy-server
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      LFTP_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+      DEPLOY_DIR: ${{ secrets.DEPLOY_DIR }}
+      DEPLOY_PROTOCOL: ${{ secrets.DEPLOY_PROTOCOL }}
+      DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+    steps:
+      - name: 接続情報が登録されているか確かめる
+        id: check
+        run: |
+          if [ -z "$DEPLOY_HOST" ] || [ -z "$DEPLOY_USER" ] || [ -z "$LFTP_PASSWORD" ] || [ -z "$DEPLOY_DIR" ]; then
+            echo "::notice::サーバーの接続情報（Secrets）がまだ登録されていないため、アップロードは行いません。DEPLOY.md を見て登録してください。"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: サイトのファイルを取り出す
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      - name: 転送ソフト（lftp）を入れる
+        if: steps.check.outputs.ready == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: サーバーへアップロードする
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          PROTO="${DEPLOY_PROTOCOL:-ftp}"
+          case "$PROTO" in
+            ftp)  URL="ftp://$DEPLOY_HOST";  FORCE_TLS=true ;;   # FTP（暗号化あり＝FTPS 明示的。標準）
+            ftp-plain) URL="ftp://$DEPLOY_HOST"; FORCE_TLS=false ;; # 暗号化に対応しないサーバー向け（おすすめしない）
+            ftps) URL="ftps://$DEPLOY_HOST"; FORCE_TLS=true ;;   # FTPS 暗黙的（ポート990）
+            sftp) URL="sftp://$DEPLOY_HOST"; FORCE_TLS=false ;;  # SFTP（SSH）
+            *) echo "::error::DEPLOY_PROTOCOL は ftp / ftps / sftp / ftp-plain のどれかにしてください"; exit 1 ;;
+          esac
+          if [ -n "${DEPLOY_PORT:-}" ]; then URL="$URL:$DEPLOY_PORT"; fi
+          DIR="${DEPLOY_DIR%/}/"
+          OPT=""
+          if [ "$DRY_RUN" = "true" ]; then OPT="--dry-run"; echo "::notice::試しに実行：ファイルは送りません。送る予定のファイルだけを表示します。"; fi
+          echo "送り先：$PROTO / フォルダ：$DIR"
+          lftp -u "$DEPLOY_USER" --env-password "$URL" <<LFTP
+          set net:max-retries 3
+          set net:timeout 30
+          set net:reconnect-interval-base 5
+          set ftp:passive-mode on
+          set ftp:ssl-allow yes
+          set ftp:ssl-force $FORCE_TLS
+          set ftp:ssl-protect-data $FORCE_TLS
+          set ssl:verify-certificate yes
+          set sftp:auto-confirm yes
+          mirror --reverse --verbose --parallel=4 $OPT \
+            -x '^\.git' -x '^\.github/' -x '^\.claude/' -x '^\.nojekyll$' -x '^\.DS_Store$' \
+            -x '\.md$' -x '^tools/' -x '^_qa' -x '^_old-' -x '^_backup/' \
+            ./ "$DIR"
+          bye
+          LFTP
+          echo "完了しました。"
