@@ -76,6 +76,15 @@ jobs:
           DIR="${DEPLOY_DIR%/}/"
           OPT=""
           if [ "$DRY_RUN" = "true" ]; then OPT="--dry-run"; echo "::notice::試しに実行：ファイルは送りません。送る予定のファイルだけを表示します。"; fi
+          # 値の前後に入った空白・改行を取り除く（コピー時に紛れ込みやすいため）
+          trim() { printf '%s' "$1" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
+          for v in DEPLOY_USER LFTP_PASSWORD; do
+            raw="${!v}"; t="$(trim "$raw")"
+            if [ "$raw" != "$t" ]; then echo "注意：$v の前後に空白や改行が入っていたので取り除きました"; fi
+            export "$v=$t"
+          done
+          case "$DEPLOY_USER" in *@*) echo "ユーザー名：@付き（追加FTPアカウントの形）・${#DEPLOY_USER}文字";; *) echo "ユーザー名：@なし（サーバーIDの形）・${#DEPLOY_USER}文字";; esac
+          echo "パスワード：${#LFTP_PASSWORD}文字"
           echo "送り先：$PROTO / フォルダ：$DIR"
           lftp -u "$DEPLOY_USER" --env-password "$URL" <<LFTP
           set net:max-retries 3
