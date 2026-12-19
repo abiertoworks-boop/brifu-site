@@ -87,6 +87,8 @@ jobs:
           set ftp:ssl-protect-data $FORCE_TLS
           set ssl:verify-certificate yes
           set sftp:auto-confirm yes
+          set cmd:fail-exit yes
+          cd "$DIR"
           mirror --reverse --verbose --parallel=4 $OPT \
             -x '^\.git' -x '^\.github/' -x '^\.claude/' -x '^\.nojekyll$' -x '^\.DS_Store$' \
             -x '\.md$' -x '^tools/' -x '^_qa' -x '^_old-' -x '^_backup/' \
