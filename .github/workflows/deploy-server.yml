@@ -97,7 +97,6 @@ jobs:
           set ssl:verify-certificate yes
           set sftp:auto-confirm yes
           set cmd:fail-exit yes
-          debug -t 3
           cd "$DIR"
           mirror --reverse --verbose --parallel=4 $OPT \
             -x '^\.git' -x '^\.github/' -x '^\.claude/' -x '^\.nojekyll$' -x '^\.DS_Store$' \
