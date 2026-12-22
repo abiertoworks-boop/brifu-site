@@ -1,0 +1,7 @@
+# brifu.site
+# 検索エンジン・AIのクローラーを含め、すべて読み取りを許可します。
+# 特定のクローラーを止めたいときは、下に User-agent と Disallow: / を足してください。
+User-agent: *
+Allow: /
+
+Sitemap: https://brifu.site/sitemap.xml
