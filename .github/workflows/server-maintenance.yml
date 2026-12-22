@@ -1,0 +1,112 @@
+# =========================================================
+# サーバーの手入れ（手動でだけ動かす）
+#
+# htaccess-apply   … 公開フォルダの .htaccess の先頭に server/htaccess-top.conf の内容を入れる。
+#                    すでに入っていれば、その部分だけ新しい内容に置き換える。ほかの行（WordPress・SiteGuard・
+#                    国外アクセス制限など）はそのまま残す。差し替え前の .htaccess はサーバー上に
+#                    .htaccess.bak-日時 として残す。
+# htaccess-restore … いちばん新しい .htaccess.bak-日時 を .htaccess に戻す。
+# remove-member    … 使っていない member フォルダを消す（このフォルダ以外は消さない）。
+#
+# .htaccess の中身はログに出さない（ログイン用URLなどが書かれているため。リポジトリは公開設定）。
+# =========================================================
+name: サーバーの手入れ
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'やること'
+        type: choice
+        options: [htaccess-apply, htaccess-restore, remove-member]
+      dry_run:
+        description: '試しに実行（サーバーは変えない）'
+        type: boolean
+        default: true
+
+concurrency:
+  group: deploy-server
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  maintain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      LFTP_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+      DEPLOY_DIR: ${{ secrets.DEPLOY_DIR }}
+      TASK: ${{ inputs.task }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 転送ソフト（lftp）を入れる
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: サーバーの手入れをする
+        run: |
+          set -euo pipefail
+          trim() { printf '%s' "$1" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
+          export DEPLOY_USER="$(trim "$DEPLOY_USER")" LFTP_PASSWORD="$(trim "$LFTP_PASSWORD")"
+          DIR="${DEPLOY_DIR%/}/"
+          STAMP="$(TZ=Asia/Tokyo date +%Y%m%d-%H%M%S)"
+          W="$RUNNER_TEMP/w"; mkdir -p "$W"
+          ftp() {  # 引数：lftp のコマンド（改行区切り）
+            lftp -u "$DEPLOY_USER" --env-password "ftp://$DEPLOY_HOST" <<LFTP
+          set net:max-retries 3
+          set net:timeout 30
+          set ftp:passive-mode on
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate yes
+          set cmd:fail-exit yes
+          cd "$DIR"
+          $1
+          bye
+          LFTP
+          }
+          echo "やること：$TASK / 試しに実行：$DRY_RUN"
+
+          case "$TASK" in
+          htaccess-apply)
+            ftp "get .htaccess -o $W/current"
+            echo "今の .htaccess：$(wc -l < "$W/current") 行"
+            # 前に入れたブロックがあれば取り除いてから、新しいブロックを先頭に入れる
+            awk '/BRIFU-NEW-SITE START/{skip=1} !skip{print} /BRIFU-NEW-SITE END/{skip=0}' "$W/current" | sed '/./,$!d' > "$W/rest"
+            { cat server/htaccess-top.conf; echo; cat "$W/rest"; } > "$W/new"
+            # 元の行がすべて残っているか確かめる（ブロック以外の行が1行でも消えていたら止める）
+            if ! diff <(grep -v '^$' "$W/rest") <(awk '/BRIFU-NEW-SITE END/{f=1;next} f' "$W/new" | grep -v '^$') >/dev/null; then
+              echo "::error::元の .htaccess の行が変わってしまうため中止しました"; exit 1
+            fi
+            for k in 'BEGIN WordPress' 'X SUPPORT' 'SITEGUARD_PLUGIN_SETTINGS_START'; do
+              if grep -q "$k" "$W/current" && ! grep -q "$k" "$W/new"; then echo "::error::$k の部分が消えるため中止しました"; exit 1; fi
+            done
+            echo "新しい .htaccess：$(wc -l < "$W/new") 行（先頭に $(wc -l < server/htaccess-top.conf) 行を追加・更新）"
+            if [ "$DRY_RUN" = "true" ]; then echo "::notice::試しに実行のため、サーバーは変えていません"; exit 0; fi
+            ftp "put $W/current -o .htaccess.bak-$STAMP
+          put $W/new -o .htaccess"
+            echo "差し替えました。元のファイルは .htaccess.bak-$STAMP としてサーバーに残しています。"
+            ;;
+          htaccess-restore)
+            ftp "cls -1 .htaccess.bak-*" > "$W/list" || true
+            LAST="$(sort "$W/list" | tail -1 | tr -d '\r')"
+            if [ -z "$LAST" ]; then echo "::error::戻せる控え（.htaccess.bak-日時）が見つかりません"; exit 1; fi
+            echo "戻す控え：$LAST"
+            if [ "$DRY_RUN" = "true" ]; then echo "::notice::試しに実行のため、サーバーは変えていません"; exit 0; fi
+            ftp "get $LAST -o $W/bak
+          put $W/bak -o .htaccess"
+            echo "元に戻しました。"
+            ;;
+          remove-member)
+            ftp "cls -1 member/" > "$W/list" || { echo "member フォルダはありません。"; exit 0; }
+            echo "member フォルダの中：$(wc -l < "$W/list") 件"
+            if [ "$DRY_RUN" = "true" ]; then echo "::notice::試しに実行のため、サーバーは変えていません"; exit 0; fi
+            ftp "rm -r member"
+            echo "member フォルダを消しました。"
+            ;;
+          esac

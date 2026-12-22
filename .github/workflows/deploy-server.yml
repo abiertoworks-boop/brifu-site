@@ -100,7 +100,7 @@ jobs:
           cd "$DIR"
           mirror --reverse --verbose --parallel=4 $OPT \
             -x '^\.git' -x '^\.github/' -x '^\.claude/' -x '^\.nojekyll$' -x '^\.DS_Store$' \
-            -x '\.md$' -x '^tools/' -x '^_qa' -x '^_old-' -x '^_backup/' \
+            -x '\.md$' -x '^tools/' -x '^server/' -x '^_qa' -x '^_old-' -x '^_backup/' \
             ./ "$DIR"
           bye
           LFTP
