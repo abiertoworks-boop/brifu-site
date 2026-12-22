@@ -18,11 +18,11 @@ AI（Claude）で作業するときは `CLAUDE.md` から自動で読み込ま�
 | BrifuのEQ | `eq.html` | EQの定義、なぜ「人の心」か、EQ認識理論（7ステップ）、横成長と縦成長、5つの変化 |
 | 4つの事業 | `service.html` | EQ Platform の全体像（EQ Gate／4領域／基盤）、目的から選ぶ、各領域の詳細、つながる学び |
 | 会社概要 | `company.html` | 理念（目的・使命・目指す理想の姿・価値観）、代表プロフィール、会社情報 |
-| 法人向け支援 | 外部サイト | EQ Business Nexus の正式ページ https://abiertoworks-boop.github.io/eq-business-nexus/ （サイト内の旧ページ `business.html`・`nexus.html` は、2026年12月から正式ページへ自動で移動するだけのページ） |
+| 法人向け支援 | 外部サイト | EQ Business Nexus の正式ページ https://nexus.brifu.site/ （サイト内の旧ページ `business.html`・`nexus.html` は、2026年12月から正式ページへ自動で移動するだけのページ） |
 | 物販・書籍 | `shop.html` | EQコアカード®、著書2冊、ご購入について |
 | お問い合わせ | `contact.html` | 申込み・相談をすべて集約するフォーム（FormSubmit 経由で info@brifu.co.jp へ送信、自動返信あり） |
 
-「自分に何が向いているか」を調べる場所は **EQ Gate**（https://abiertoworks-boop.github.io/EQ2/）だけです。「かんたんEQ診断」は2026年11月に EQ Gate（https://abiertoworks-boop.github.io/EQ2/diagnosis.html）へ移しました。Brifu側の `diagnosis.html` は、移設先へ自動で移動するだけのページです。
+「自分に何が向いているか」を調べる場所は **EQ Gate**（https://gate.brifu.site/）だけです。「かんたんEQ診断」は2026年11月に EQ Gate（https://gate.brifu.site/diagnosis.html）へ移しました。Brifu側の `diagnosis.html` は、移設先へ自動で移動するだけのページです。
 
 そのほか `privacy.html`（プライバシーポリシー）と `tokushoho.html`（特定商取引法に基づく表記）、
 `corecard.html`（EQコアカードの詳細LP）、`diagnosis.html`（EQ Gate の診断への転送）、`business.html`・`nexus.html`（EQ Business Nexus の正式ページへの転送）があります。
